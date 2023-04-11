@@ -158,8 +158,8 @@ def repl_meta(m):
 
 # Run the substitution twice to catch any variable substitutions
 # in included files.
-html = re.sub(r"{{\s*(\S+)\s*}}", repl_meta, tmpl)
-html = re.sub(r"{{\s*(\S+)\s*}}", repl_meta, html)
+html_out = re.sub(r"{{\s*(\S+)\s*}}", repl_meta, tmpl)
+html_out = re.sub(r"{{\s*(\S+)\s*}}", repl_meta, html_out)
 
 with open(dest_file, 'w', encoding="utf-8") as f:
-    f.write(html)
+    f.write(html_out)
