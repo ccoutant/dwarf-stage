@@ -43,6 +43,9 @@ request on the [Public Comment](comment.html) page.
 |Swift                   |`DW_LNAME_Swift`                     |0x001a|0                  |                                        |
 |Unified Parallel C (UPC)|`DW_LNAME_UPC`                       |0x001b|0                  |                                        |
 |Zig                     |`DW_LNAME_Zig`                       |0x001c|0                  |                                        |
+|Assembler               |`DW_LNAME_Assembler`                 |0x001d|0                  |                                        |
+|C#                      |`DW_LNAME_C_sharp`                   |0x001e|0                  |                                        |
+
 
 † These names and their associated values are reserved, but
 the languages they represent are not well supported.
