@@ -28,10 +28,10 @@ def usage():
     sys.stderr.write("usage: gen-index.py [-r rootdir] [-v dwarf-version] [-t template] source-directory index-file\n")
 
 issue_column_titles = [
-    "Issue #", "Title", "Author", "Champion", "Type", "Status"
+    "Issue #", "Title", "Author", "Champion", "Type", "Status", "Updated"
 ]
 issue_column_fields = [
-    "propid", "title", "author", "champion", "type", "status"
+    "propid", "title", "author", "champion", "type", "status", "updated"
 ]
 
 root_dir = ""
@@ -107,6 +107,7 @@ for source_file in issue_files:
     elif status.startswith("withdrawn"):
         status_code = "cw"
     row["statuscode"] = status_code
+    row["updated"] = max(row.get("submit-date", ""), row.get("revised-date", ""), row.get("closed-date", ""))
     if version and version != row.get("version", ""):
         continue
     if issue_filter and issue_filter != status_code[0]:
@@ -125,10 +126,14 @@ def gen_issue_table(issue_list):
     html_code += '  </tr>\n'
     html_code += '</thead>\n<tbody>\n'
     for row in issue_list:
-        html_code += '  <tr data-id="%s" data-status="%s">\n' % (row["propid"], row["statuscode"])
+        html_code += '  <tr data-id="%s" data-status="%s" data-updated="%s">\n' % (row["propid"], row["statuscode"], row["updated"])
         html_code += '    <td><a href="%s">%s</a></td>\n' % (row["href"], row["propid"])
         for f in issue_column_fields[1:]:
-            html_code += '    <td>' + html.escape(row[f]) + '</td>\n'
+            if f == "updated":
+                td_class = "nobreak"
+            else:
+                td_class = ""
+            html_code += ('    <td class="%s">' % td_class) + html.escape(row[f]) + '</td>\n'
         html_code += '  </tr>\n'
     html_code += '</tbody>\n</table>\n'
     return html_code
