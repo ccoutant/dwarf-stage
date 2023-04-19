@@ -1,6 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 
 :root {
+  --body-max-width: 1000px;
+  --sidebar-width: 220px;
+  --gutter-width: 10px;
   --body-font: "Open Sans", sans-serif;
   --code-font: 'Consolas', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', monospace;
   --header-color: #6060a0;
@@ -29,8 +32,8 @@ body {
   font-size: 12pt;
   line-height: 1.33;
   margin: 0 auto;
-  padding: 1em;
-  max-width: 1000px;
+  padding: 10px;
+  max-width: var(--body-max-width);
 }
 
 div.pageheader {
@@ -55,13 +58,13 @@ div.contentwrapper {
 }
 
 div.content {
-  margin-left: 220px;
-  padding-left: 10px;
+  margin-left: var(--sidebar-width);
+  padding-left: var(--gutter-width);
 }
 
 div.nav {
   float: left;
-  width: 220px;
+  width: var(--sidebar-width);
   padding: 10px;
   margin-left: -100%;
   font-size: 0.9em;
@@ -157,12 +160,12 @@ thead tr {
 
 th {
   text-align: left;
-  padding: 0.25em;
+  padding: 0.375em;
   border-bottom: 2px solid black;
 }
 
 td {
-  padding: 0.25em;
+  padding: 0.375em;
   border-bottom: 1px solid var(--table-border-color);
 }
 
@@ -234,6 +237,8 @@ li.self a {
 #issuefilter li {
   display: inline;
   padding: 0 1em 0 0;
+  line-height: 2;
+  white-space: nowrap;
 }
 
 #issuefilter label {
@@ -246,24 +251,53 @@ li.self a {
   font-style: italic;
 }
 
+.indexcontainer {
+  padding: 2em 0;
+  /* Let the table of issues scroll horizontally if necessary without
+     widening the whole page. */
+  width: 100%;
+  overflow-x: scroll;
+}
+
 table.issueindex {
-  margin: 2em 0;
+  margin: 0;
 }
 
 table.issueindex tbody tr:hover {
   background-color: var(--issue-hover-background-color);
 }
 
-/* Responsive layout: for narrow screens, move nav to bottom */
+.nobreak {
+  white-space: nowrap;
+}
+
+/* Responsive layout... */
+
+/* For wide screens, let the table of issues extend past the margin. */
+
+@media screen and (min-width: 1024px) {
+  .indexcontainer {
+    --side-margin: calc((100vw - var(--body-max-width)) / 2);
+    width: calc(100vw - var(--side-margin) - var(--sidebar-width) - var(--gutter-width) - 20px);
+    /* ... but not too far. */
+    max-width: 120%;
+  }
+}
+
+/* For narrow screens, move nav to bottom. */
 
 @media screen and (max-width: 875px) {
+  :root {
+    --sidebar-width: 0;
+    --gutter-width: 0;
+  }
+
   div.contentwrapper {
     float: none;
   }
 
   div.content {
-    margin-left: 0;
-    min-width: 320px;
+    min-width: 300px;
   }
 
   div.nav {
@@ -281,5 +315,11 @@ table.issueindex tbody tr:hover {
 @media screen and (max-width: 600px) {
   div.pageheader {
     background-image: none;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  body {
+    font-size: 10pt;
   }
 }
