@@ -302,6 +302,11 @@ table.issueindex tbody tr:hover {
     /* ... but not too far. */
     max-width: 120%;
   }
+
+  /* Also let plaintext issues extend. */
+  pre.proposal {
+    overflow-x: inherit;
+  }
 }
 
 /* For narrow screens, move nav to bottom. */
