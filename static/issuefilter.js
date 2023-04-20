@@ -39,13 +39,15 @@ function init_filters() {
     let tr = trs.item(i);
     let tds = tr.getElementsByTagName("td");
     issues.push({
-      "tr":       tr,
-      "id":       tr.getAttribute("data-id"),
-      "status":   tr.getAttribute("data-status"),
-      "title":    tds.item(1).innerHTML.toLowerCase(),
-      "author":   tds.item(2).innerHTML.toLowerCase(),
-      "champion": tds.item(3).innerHTML.toLowerCase(),
-      "type":     tds.item(4).innerHTML.toLowerCase()
+      "tr":         tr,
+      "id":         tr.getAttribute("data-id"),
+      "statuscode": tr.getAttribute("data-status"),
+      "updated":    tr.getAttribute("data-updated"),
+      "title":      tds.item(1).innerHTML.toLowerCase(),
+      "author":     tds.item(2).innerHTML.toLowerCase(),
+      "champion":   tds.item(3).innerHTML.toLowerCase(),
+      "type":       tds.item(4).innerHTML.toLowerCase(),
+      "status":     tds.item(5).innerHTML.toLowerCase()
     });
   }
 
@@ -59,7 +61,7 @@ function init_filters() {
       rejected_count = 0,
       withdrawn_count = 0;
   for (let i = 0; i < issues.length; i++) {
-    let status = issues[i].status;
+    let status = issues[i].statuscode;
     if (status == "o")
       open_count += 1;
     else if (status == "ca")
@@ -92,10 +94,27 @@ function init_filters() {
   if (open_count > 0)
     select_elem.selectedIndex = 1;
 
-  // Set event handlers.
+  // Set event handlers for filters.
   select_elem.addEventListener("change", filter_issues);
   search_box.addEventListener("keyup", debounced_filter());
   cancel_icon.addEventListener("click", clear_search_box);
+
+  // Set event handlers for column headings.
+  let thead = issue_table.getElementsByTagName("thead").item(0);
+  let ths = thead.getElementsByTagName("th");
+  const columns = ["id", "title", "author", "champion", "type", "status", "updated"];
+  const col_names = ["issue #", "title", "author", "champion", "type", "status", "date"];
+  for (let i = 0; i < columns.length; i++) {
+    let th = ths.item(i);
+    th.addEventListener("click", sort_function(ths, th, tbody, columns[i], i > 5));
+    th.title = "Click to sort by " + col_names[i];
+    th.style.cursor = "pointer";
+    let span = document.createElement("span");
+    span.appendChild(document.createTextNode((i > 5) ? "\u25bc" : "\u25b2"));
+    th.appendChild(span);
+    if (i == 0)
+      th.classList.add("sorted");
+  }
 
   // Enable the filters.
   filter_div.classList.add("enabled");
@@ -104,7 +123,7 @@ function init_filters() {
 
 // Match an issue against the current filters.
 function check_filter(issue, by_status, search_box) {
-  if (by_status != "*" && !issue.status.startsWith(by_status))
+  if (by_status != "*" && !issue.statuscode.startsWith(by_status))
     return false;
   search_terms = search_box.toLowerCase().split(/\s+/);
   for (let i = 0; i < search_terms.length; i++) {
@@ -117,7 +136,8 @@ function check_filter(issue, by_status, search_box) {
       if (issue.title.indexOf(term) == -1 &&
           issue.author.indexOf(term) == -1 &&
           issue.champion.indexOf(term) == -1 &&
-          issue.type.indexOf(term) == -1)
+          issue.type.indexOf(term) == -1 &&
+          issue.status.indexOf(term) == -1)
         return false;
     }
   }
@@ -178,6 +198,18 @@ function clear_search_box() {
 
 function pluralize(singular, plural, count) {
   return (count == 1) ? singular : plural;
+}
+
+// Return a sort function for the indicated column.
+function sort_function(ths, th, tbody, col, reverse) {
+  return function() {
+    window.issues_list.sort((a, b) => {
+      return a[col].localeCompare(b[col]) * (reverse ? -1 : 1);
+    }).forEach(item => tbody.appendChild(item["tr"]));
+    for (let i = 0; i < ths.length; i++)
+      ths.item(i).classList.remove("sorted");
+    th.classList.add("sorted");
+  }
 }
 
 window.addEventListener("load", function() { init_filters(); });

@@ -16,6 +16,7 @@
   --blockquote-border-color: #f0f0f0;
   --pre-background-color: #f0f0f0;
   --issue-hover-background-color: #f0f0ff;
+  --sort-arrow-color: #c0c0c0;
 }
 
 body, div, h1, h2, h3, h4, h5, h6, th, td, p, li, dd, code {
@@ -261,6 +262,25 @@ li.self a {
 
 table.issueindex {
   margin: 0;
+}
+
+table.issueindex th {
+  white-space: nowrap;
+  position: relative;
+  padding-right: 1.5em;
+}
+
+table.issueindex th span {
+  visibility: hidden;
+  display: inline-block;
+  width: 0;
+  font-size: 80%;
+  color: var(--sort-arrow-color);
+  margin: 0 -0.5em 0 0.5em;
+}
+
+table.issueindex th.sorted span {
+  visibility: visible;
 }
 
 table.issueindex tbody tr:hover {
