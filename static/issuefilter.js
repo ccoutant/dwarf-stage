@@ -172,7 +172,11 @@ function filter_issues() {
     result_div.innerHTML = "No issues match the filters."
     issue_table.style.display = "none";
   }
-  window.setTimeout(function () { search_box.focus(); }, 100);
+
+  // Put focus in the search box. (Don't do this for touch devices,
+  // so that we don't pull up a virtual keyboard.)
+  if (!('ontouchstart' in window))
+    window.setTimeout(function () { search_box.focus(); }, 100);
 }
 
 // Debounces calls to filter_issues(), so it doesn't run more often
