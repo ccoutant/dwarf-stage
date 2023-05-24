@@ -291,6 +291,17 @@ table.issueindex tbody tr:hover {
   white-space: nowrap;
 }
 
+/* Styles for revision tracking. */
+
+span.del {
+  color: red;
+  text-decoration: line-through;
+}
+
+span.add {
+  background-color: lightgreen;
+}
+
 /* Responsive layout... */
 
 /* For wide screens, let the table of issues extend past the margin. */
