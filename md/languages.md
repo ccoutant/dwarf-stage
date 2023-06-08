@@ -72,6 +72,7 @@ for the new codes.
 |`DW_LANG_HIP`                   |0x0030|0                  |
 |`DW_LANG_Assembly`              |0x0031|0                  |
 |`DW_LANG_C_sharp`               |0x0032|0                  |
+|`DW_LANG_Mojo`                  |0x0033|0                  |
 
 † These names and their associated values are reserved, but
 the languages they represent are not well supported.

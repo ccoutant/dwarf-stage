@@ -45,7 +45,7 @@ request on the [Public Comment](comment.html) page.
 |Zig                     |`DW_LNAME_Zig`                       |0x001c|0                  |                                        |
 |Assembly                |`DW_LNAME_Assembly`                  |0x001d|0                  |                                        |
 |C#                      |`DW_LNAME_C_sharp`                   |0x001e|0                  |                                        |
-
+|Mojo                    |`DW_LNAME_Mojo`                      |0x001f|0                  |                                        |
 
 † These names and their associated values are reserved, but
 the languages they represent are not well supported.
