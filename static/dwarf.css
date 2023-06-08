@@ -359,3 +359,27 @@ span.add {
     font-size: 10pt;
   }
 }
+
+@media print {
+  :root {
+    --sidebar-width: 0;
+    --gutter-width: 0;
+  }
+
+  div.contentwrapper {
+    float: none;
+  }
+
+  div.content {
+    /* min-width: 300px; */
+  }
+
+  div.pageheader,
+  div.pagefooter,
+  div.nav,
+  ul.issuenav,
+  #issuefilter.enabled,
+  #resultcount {
+    display: none;
+  }
+}
