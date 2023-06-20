@@ -20,6 +20,16 @@ that had been assigned as of the publication date, support for new
 languages may be added between revisions.
 View the up-to-date list of [assigned language codes](languages.html).
 
+## DWARF Version 6
+
+Version 6 of the standard is currently under development.
+For a list of issues and proposals being considered,
+see the [current issues](issues.html) page.
+
+Snapshots of the Version 6 working draft can be found [here][snapshots].
+_Please note that this is only a working draft, and may change
+substantially before Version 6 is finalized._
+
 ## Public Comments
 
 The DWARF Committee welcomes contributions of all forms.
@@ -45,5 +55,6 @@ companies working on compilers and debuggers.
 Committee bylaws and other organizational documents can be found
 [here](organization.html).
 
+[snapshots]: https://snapshots.sourceware.org/dwarfstd/dwarf-spec/
 [ml]: https://lists.dwarfstd.org/mailman/listinfo/dwarf-discuss
 [intro]: doc/Debugging%20using%20DWARF-2012.pdf
