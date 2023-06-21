@@ -13,7 +13,7 @@ To download in the specified format, click on the link.
 | DWARF 2.0 index       | [PDF][dwarf2index]     | [troff][dwarf2indexsrc]     |
 | [DWARF 3][dwarf3]     | [PDF][dwarf3pdf]       | [Microsoft Word][dwarf3src] |
 | [DWARF 4][dwarf4]     | [PDF][dwarf4pdf]       | [Microsoft Word][dwarf4src] |
-| [DWARF 5][dwarf5]     | [PDF][dwarf5pdf]       | [LaTeX][git]                |
+| [DWARF 5][dwarf5]     | [PDF][dwarf5pdf]       | [LaTeX][dwarf5git]          |
 | DWARF 6 Working Draft | [snapshots][snapshots] | [LaTeX][git]                |
 
 [dwarf3]: dwarf3std.html
@@ -32,5 +32,6 @@ To download in the specified format, click on the link.
 [dwarf2indexsrc]: doc/index.v2.mm
 [dwarf3src]: doc/Dwarf3.doc
 [dwarf4src]: doc/DWARF4.doc                      
-[git]: https://git.dwarfstd.org/dwarf-doc/
+[dwarf5git]: https://git.dwarfstd.org/dwarf-doc/
+[git]: https://git.dwarfstd.org/dwarf-spec/
 
