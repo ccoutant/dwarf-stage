@@ -20,28 +20,28 @@ for the new codes.
 |:-------------------------------|:----:|:-----------------:|
 |`DW_LANG_C89`                   |0x0001|0                  |
 |`DW_LANG_C`                     |0x0002|0                  |
-|`DW_LANG_Ada83`†                |0x0003|1                  |
+|`DW_LANG_Ada83`                 |0x0003|1                  |
 |`DW_LANG_C_plus_plus`           |0x0004|0                  |
-|`DW_LANG_Cobol74`†              |0x0005|1                  |
-|`DW_LANG_Cobol85`†              |0x0006|1                  |
+|`DW_LANG_Cobol74`               |0x0005|1                  |
+|`DW_LANG_Cobol85`               |0x0006|1                  |
 |`DW_LANG_Fortran77`             |0x0007|1                  |
 |`DW_LANG_Fortran90`             |0x0008|1                  |
 |`DW_LANG_Pascal83`              |0x0009|1                  |
 |`DW_LANG_Modula2`               |0x000a|1                  |
 |`DW_LANG_Java`                  |0x000b|0                  |
 |`DW_LANG_C99`                   |0x000c|0                  |
-|`DW_LANG_Ada95`†                |0x000d|1                  |
+|`DW_LANG_Ada95`                 |0x000d|1                  |
 |`DW_LANG_Fortran95`             |0x000e|1                  |
-|`DW_LANG_PLI`†                  |0x000f|1                  |
+|`DW_LANG_PLI`                   |0x000f|1                  |
 |`DW_LANG_ObjC`                  |0x0010|0                  |
 |`DW_LANG_ObjC_plus_plus`        |0x0011|0                  |
 |`DW_LANG_UPC`                   |0x0012|0                  |
 |`DW_LANG_D`                     |0x0013|0                  |
-|`DW_LANG_Python`†               |0x0014|0                  |
-|`DW_LANG_OpenCL`†               |0x0015|0                  |
-|`DW_LANG_Go`†                   |0x0016|0                  |
-|`DW_LANG_Modula3`†              |0x0017|1                  |
-|`DW_LANG_Haskell`†              |0x0018|0                  |
+|`DW_LANG_Python`                |0x0014|0                  |
+|`DW_LANG_OpenCL`                |0x0015|0                  |
+|`DW_LANG_Go`                    |0x0016|0                  |
+|`DW_LANG_Modula3`               |0x0017|1                  |
+|`DW_LANG_Haskell`               |0x0018|0                  |
 |`DW_LANG_C_plus_plus_03`        |0x0019|0                  |
 |`DW_LANG_C_plus_plus_11`        |0x001a|0                  |
 |`DW_LANG_OCaml`                 |0x001b|0                  |
@@ -73,6 +73,9 @@ for the new codes.
 |`DW_LANG_Assembly`              |0x0031|0                  |
 |`DW_LANG_C_sharp`               |0x0032|0                  |
 |`DW_LANG_Mojo`                  |0x0033|0                  |
-
-† These names and their associated values are reserved, but
-the languages they represent are not well supported.
+|`DW_LANG_GLSL`                  |0x0034|0                  |
+|`DW_LANG_GLSL_ES`               |0x0035|0                  |
+|`DW_LANG_HLSL`                  |0x0036|0                  |
+|`DW_LANG_OpenCL_CPP`            |0x0037|0                  |
+|`DW_LANG_CPP_for_OpenCL`        |0x0038|0                  |
+|`DW_LANG_SYCL`                  |0x0039|0                  |
