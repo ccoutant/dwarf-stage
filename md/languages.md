@@ -79,3 +79,4 @@ for the new codes.
 |`DW_LANG_OpenCL_CPP`            |0x0037|0                  |
 |`DW_LANG_CPP_for_OpenCL`        |0x0038|0                  |
 |`DW_LANG_SYCL`                  |0x0039|0                  |
+|`DW_LANG_Ruby`                  |0x0040|0                  |
