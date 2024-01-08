@@ -383,3 +383,19 @@ span.add {
     display: none;
   }
 }
+
+/* Presentation Mode */
+
+body.presentation {
+  --sidebar-width: 0;
+  --gutter-width: 0;
+  font-size: 14pt;
+}
+
+body.presentation div.contentwrapper {
+  float: none;
+}
+
+body.presentation div.nav {
+  display: none;
+}
