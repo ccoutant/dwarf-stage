@@ -54,5 +54,5 @@ request on the [Public Comment](comment.html) page.
 |OpenCL C++                  |`DW_LNAME_OpenCL_CPP`                |0x0023|0                  |VVMM          |                                        |
 |C++ for OpenCL              |`DW_LNAME_CPP_for_OpenCL`            |0x0024|0                  |VVMM          |                                        |
 |SYCL                        |`DW_LNAME_SYCL`                      |0x0025|0                  |YYYYRR        |                                        |
-|Ruby                        |`DW_LNAME_Ruby`                      |0x0026|0                  |VVMM          |                                        |
+|Ruby                        |`DW_LNAME_Ruby`                      |0x0026|0                  |VVMMPP        |                                        |
 
