@@ -30,7 +30,7 @@ effort.  They (and their companies) have our thanks.
 * Markus T Metzger (Intel)
 * Jeremy Morse (Sony)
 * Adrian Prantl (Apple)
-* Hafiz Abid Qadeer (Siemens)
+* Hafiz Abid Qadeer (AMD)
 * Jason Merrill (Red Hat)
 * Tom Russell (Sony)
 * Fāng-ruì Sòng (Google)
