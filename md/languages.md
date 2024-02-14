@@ -80,3 +80,5 @@ for the new codes.
 |`DW_LANG_CPP_for_OpenCL`        |0x0038|0                  |
 |`DW_LANG_SYCL`                  |0x0039|0                  |
 |`DW_LANG_Ruby`                  |0x0040|0                  |
+|`DW_LANG_Move`                  |0x0041|0                  |
+|`DW_LANG_Hylo`                  |0x0042|0                  |
