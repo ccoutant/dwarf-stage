@@ -27,7 +27,6 @@ request on the [Public Comment](comment.html) page.
 |ISO Fortran                 |`DW_LNAME_Fortran`                   |0x0009|1                  |              |                                        |
 |Go                          |`DW_LNAME_Go`                        |0x000a|0                  |              |                                        |
 |Haskell                     |`DW_LNAME_Haskell`                   |0x000b|0                  |              |                                        |
-|HIP                         |`DW_LNAME_HIP`                       |0x001d|0                  |              |                                        |
 |Java                        |`DW_LNAME_Java`                      |0x000c|0                  |              |                                        |
 |Julia                       |`DW_LNAME_Julia`                     |0x000d|1                  |              |                                        |
 |Kotlin                      |`DW_LNAME_Kotlin`                    |0x000e|0                  |              |                                        |
@@ -57,3 +56,4 @@ request on the [Public Comment](comment.html) page.
 |Ruby                        |`DW_LNAME_Ruby`                      |0x0026|0                  |VVMMPP        |                                        |
 |Move                        |`DW_LNAME_Move`                      |0x0027|0                  |YYYYMM        |                                        |
 |Hylo                        |`DW_LNAME_Hylo`                      |0x0028|0                  |              |                                        |
+|HIP                         |`DW_LNAME_HIP`                       |0x0029|0                  |              |                                        |
