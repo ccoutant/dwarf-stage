@@ -4,14 +4,14 @@ Title: DWARF Language Codes
 
 DWARF language codes are documented in Table 7.17 (pages 230-231) of the
 DWARF Standard, Version 5, reproduced here for your convenience. 
-Between revisions of the Standard, new language codes may be requested
-by submitting a request on the [Public Comment](comment.html) page.
+Between revisions of the Standard, new language codes may be added
+by submitting a request. See the [Public Comment](comment.html) page.
 
 *Note:*
 [Issue 210419.1](issues/210419.1.html)
 introduced a way to separately specify languages and versions,
-which is expected to be adopted for DWARF Version 6.
-See [DWARF Version 6 Languages and Version Codes](languages-v6.html)
+and is expected to be adopted for DWARF Version 6.
+See [DWARF Version 6 Language and Version Codes](languages-v6.html)
 for the new codes.
 
 ## Language Codes in DWARF 5
