@@ -143,6 +143,11 @@ blockquote {
   padding-left: 1em;
 }
 
+blockquote > blockquote {
+  border-left: none;
+  padding-left: 0;
+}
+
 table {
   margin: 1em auto 1em 0;
   width: auto;
