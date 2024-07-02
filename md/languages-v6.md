@@ -62,6 +62,7 @@ See the [Public Comment](comment.html) page.
 |Move                        |`DW_LNAME_Move`                      |0x0027|0                  |YYYYMM        |
 |Hylo                        |`DW_LNAME_Hylo`                      |0x0028|0                  |              |
 |HIP                         |`DW_LNAME_HIP`                       |0x0029|0                  |              |
+|Odin                        |`DW_LNAME_Odin`                      |0x002a|0                  |              |
 
 ## Version Codes
 
@@ -90,3 +91,4 @@ Version codes (`DW_AT_language_version`) for ISO C++:
 |C++14      |201402                  |
 |C++17      |201703                  |
 |C++20      |202002                  |
+|C++23      |202302                  |
