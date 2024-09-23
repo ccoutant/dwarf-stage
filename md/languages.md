@@ -81,6 +81,7 @@ for the new codes.
 |`DW_LANG_SYCL`                  |0x0039|0                  |
 |`DW_LANG_C_plus_plus_23`        |0x003a|0                  |
 |`DW_LANG_Odin`                  |0x003b|0                  |
+|`DW_LANG_P4`                    |0x003c|0                  |
 |`DW_LANG_Ruby`                  |0x0040|0                  |
 |`DW_LANG_Move`                  |0x0041|0                  |
 |`DW_LANG_Hylo`                  |0x0042|0                  |
