@@ -13,7 +13,7 @@ effort.  They (and their companies) have our thanks.
 * David Anderson
 * David Blaikie (Google)
 * Ron Brender
-* Paul Robinson (Sony)
+* Paul Robinson
 
 ## Members
 
@@ -24,7 +24,7 @@ effort.  They (and their companies) have our thanks.
 * John DelSignore (Perforce)
 * Jonas Devlieghere (Apple)
 * Jini Susan George (AMD)
-* Tommy Hoffner
+* Tommy Hoffner (Lemurian Labs)
 * Jakub Jelinek (Red Hat)
 * Simon Marchi (EfficiOS)
 * Markus T Metzger (Intel)
