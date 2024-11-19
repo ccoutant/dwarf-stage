@@ -64,6 +64,8 @@ See the [Public Comment](comment.html) page.
 |HIP                         |`DW_LNAME_HIP`                       |0x0029|0                  |              |
 |Odin                        |`DW_LNAME_Odin`                      |0x002a|0                  |YYYYMM        |
 |P4                          |`DW_LNAME_P4`                        |0x002b|0                  |VVMMPP        |
+|Metal                       |`DW_LNAME_Metal`                     |0x002c|0                  |VVMMPP        |
+
 
 ## Version Codes
 
