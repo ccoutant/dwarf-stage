@@ -66,7 +66,7 @@ for the new codes.
 |`DW_LANG_C_plus_plus_17`        |0x002a|0                  |
 |`DW_LANG_C_plus_plus_20`        |0x002b|0                  |
 |`DW_LANG_C17`                   |0x002c|0                  |
-|`DW_LANG_Fortran18`             |0x002d|0                  |
+|`DW_LANG_Fortran18`             |0x002d|1                  |
 |`DW_LANG_Ada2005`               |0x002e|0                  |
 |`DW_LANG_Ada2012`               |0x002f|0                  |
 |`DW_LANG_HIP`                   |0x0030|0                  |
@@ -84,6 +84,7 @@ for the new codes.
 |`DW_LANG_P4`                    |0x003c|0                  |
 |`DW_LANG_Metal`                 |0x003d|0                  |
 |`DW_LANG_C23`                   |0x003e|0                  |
+|`DW_LANG_Fortran23`             |0x003f|1                  |
 |`DW_LANG_Ruby`                  |0x0040|0                  |
 |`DW_LANG_Move`                  |0x0041|0                  |
 |`DW_LANG_Hylo`                  |0x0042|0                  |
