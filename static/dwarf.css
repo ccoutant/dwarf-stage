@@ -186,6 +186,13 @@ table.issueheader th, table.issueheader td {
   border-bottom: 1px solid black;
 }
 
+div.mdsource {
+  margin: 1em 0 0 0;
+  font-size: 90%;
+  font-style: italic;
+  text-align: right;
+}
+
 /* Navigation sidebar styles */
 
 div.nav ul {
