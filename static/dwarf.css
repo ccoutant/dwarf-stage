@@ -186,6 +186,16 @@ table.issueheader th, table.issueheader td {
   border-bottom: 1px solid black;
 }
 
+ul.revisions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.revisions li {
+  display: block;
+}
+
 div.mdsource {
   margin: 1em 0 0 0;
   font-size: 90%;
