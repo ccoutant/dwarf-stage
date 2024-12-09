@@ -303,6 +303,10 @@ span.del {
   text-decoration: line-through;
 }
 
+span.del code, span.del tt {
+  color: inherit;
+}
+
 span.add {
   background-color: lightgreen;
 }
