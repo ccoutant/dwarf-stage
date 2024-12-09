@@ -102,6 +102,8 @@ for source_file in issue_files:
     status_code = "o"
     if status.startswith(("acc", "app", "ans", "lang")):
         status_code = "ca"
+    elif status.startswith(("def")):
+        status_code = "cd"
     elif status.startswith(("closed", "dup", "rej", "repl")):
         status_code = "cr"
     elif status.startswith("withdrawn"):

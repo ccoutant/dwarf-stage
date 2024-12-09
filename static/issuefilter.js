@@ -58,6 +58,7 @@ function init_filters() {
   // and show the counts in the filters.
   let open_count = 0,
       accepted_count = 0,
+      deferred_count = 0,
       rejected_count = 0,
       withdrawn_count = 0;
   for (let i = 0; i < issues.length; i++) {
@@ -66,6 +67,8 @@ function init_filters() {
       open_count += 1;
     else if (status == "ca")
       accepted_count += 1;
+    else if (status == "cd")
+      deferred_count += 1;
     else if (status == "cr")
       rejected_count += 1;
     else if (status == "cw")
@@ -84,6 +87,8 @@ function init_filters() {
       o.innerHTML += " (" + closed_count + ")";
     else if (o.value == "ca")
       o.innerHTML += " (" + accepted_count + ")";
+    else if (o.value == "cd")
+      o.innerHTML += " (" + deferred_count + ")";
     else if (o.value == "cr")
       o.innerHTML += " (" + rejected_count + ")";
     else if (o.value == "cw")
