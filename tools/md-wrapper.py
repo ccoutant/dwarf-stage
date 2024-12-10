@@ -136,7 +136,7 @@ def generate_html(template, source_text, metadata, dest_html_file):
         metadata["content"] = '<pre class=\"proposal\">\n' + html.escape(source_text) + "</pre>\n"
     else:
         metadata["content"] = markdown.markdown(source_text, extensions = ['tables'])
-        if dest_html_file.endswith(".html"):
+        if "propid" in metadata and dest_html_file.endswith(".html"):
             # Generate a .txt file with the original markdown source
             # alongside the .html file.
             dest_md_file = dest_html_file.replace(".html", ".txt")
