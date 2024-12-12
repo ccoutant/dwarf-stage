@@ -17,6 +17,10 @@
   --pre-background-color: #f0f0f0;
   --issue-hover-background-color: #f0f0ff;
   --sort-arrow-color: #c0c0c0;
+  --old-text-color: #ff6060;
+  --old-background-color: #ffeeee;
+  --new-text-color: #00b000;
+  --new-background-color: #eeffee;
 }
 
 body, div, h1, h2, h3, h4, h5, h6, th, td, p, li, dd, code {
@@ -327,6 +331,24 @@ span.del code, span.del tt {
 span.add {
   background-color: lightgreen;
 }
+
+pre.old {
+  background-color: var(--old-background-color);
+  color: var(--old-text-color);
+}
+
+pre.new {
+  background-color: var(--new-background-color);
+  color: var(--new-text-color);
+}
+
+pre.both {
+}
+
+pre.proposal.old, pre.proposal.new, pre.proposal.both {
+  margin: 0.25em;
+}
+
 
 /* Responsive layout... */
 
