@@ -7,6 +7,7 @@
   --body-font: "Open Sans", sans-serif;
   --code-font: 'Consolas', 'Menlo', 'DejaVu Sans Mono', 'Bitstream Vera Sans Mono', monospace;
   --header-color: #6060a0;
+  --definition-color: #606060;
   --code-color: #2000A0;
   --table-border-color: #d8d8d8;
   --small-screen-nav-background-color: #f0f0f0;
@@ -119,6 +120,28 @@ h2 {
 h3 {
   margin-top: 1em;
   font-size: 100%;
+}
+
+#page-faq dt {
+  font-weight: bold;
+  font-style: italic;
+  color: var(--definition-color);
+  margin: 1em 0 0 0;
+  padding-top: 1em;
+  border-top: 1px solid var(--definition-color);
+}
+
+#page-faq dt:first-child {
+  margin: 0;
+  border-top: none;
+}
+
+#page-faq dd {
+  margin: 1em 0 0 2em;
+}
+
+#page-faq dd p {
+  margin: 0.5em 0;
 }
 
 pre, tt, code {
