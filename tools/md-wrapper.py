@@ -105,6 +105,8 @@ def compare_source_texts(old, new):
 root_dir = ""
 template_file = ""
 
+markdown_extensions = ['tables']
+
 try:
     opts, args = getopt.getopt(sys.argv[1:], "hr:t:")
 except getopt.GetoptError as err:
@@ -158,6 +160,10 @@ with open(source_file, 'r', encoding="utf-8") as f:
     metadata = read_metadata(f)
     source_text = f.read()
 
+if "markdown-extensions" in metadata:
+    for ext in metadata["markdown-extensions"].split(","):
+        markdown_extensions.append(ext.strip())
+
 # For issue pages, find any referenced revisions, and build a table row
 # with links to the ancillary pages.
 revisions_list = []
@@ -175,6 +181,7 @@ if "propid" in metadata:
 
 # Add additional template variables to metadata.
 metadata['root'] = root_path
+metadata['pageid'] = "page-" + basename
 metadata[self_class] = "self"
 
 # For markdown proposals, generate a .txt file with the original
@@ -194,7 +201,7 @@ if ("propid" in metadata and
 # Generate HTML for the page.
 if source_format == "markdown":
     annotated_text = source_text + "\n" + revisions_refs
-    formatted_text = markdown.markdown(annotated_text, extensions = ['tables'])
+    formatted_text = markdown.markdown(annotated_text, extensions = markdown_extensions)
 else:
     formatted_text = '<pre class="proposal">\n' + html.escape(source_text) + '</pre>\n'
 
@@ -235,7 +242,7 @@ if revisions_list:
     source_format = orig_metadata.get("format", "markdown")
     if source_format == "markdown":
         annotated_text = preamble + source_text + "\n" + revisions_refs
-        formatted_text = markdown.markdown(annotated_text, extensions = ['tables'])
+        formatted_text = markdown.markdown(annotated_text, extensions = markdown_extensions)
     else:
         formatted_text = markdown.markdown(preamble + revisions_refs)
         formatted_text += "\n\n"
@@ -267,7 +274,7 @@ if revisions_list:
         source_format = rev_metadata.get("format", "markdown")
         if source_format == "markdown":
             annotated_text = preamble + source_text + "\n" + revisions_refs
-            formatted_text = markdown.markdown(annotated_text, extensions = ['tables'])
+            formatted_text = markdown.markdown(annotated_text, extensions = markdown_extensions)
         else:
             formatted_text = markdown.markdown(preamble + revisions_refs)
             formatted_text += "\n\n"
