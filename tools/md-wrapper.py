@@ -231,7 +231,7 @@ if revisions_list:
 
     # Generate HTML for the original proposal.
     preamble = "_This is the original proposal._\n"
-    preamble += " [ [Return to the latest version][latest] ]\n"
+    preamble += " [ [Return to the latest version][latest] ]\n\n"
     source_format = orig_metadata.get("format", "markdown")
     if source_format == "markdown":
         annotated_text = preamble + source_text + "\n" + revisions_refs
@@ -263,7 +263,7 @@ if revisions_list:
             rev_date = "latest"
         preamble = f"_This is the {rev_date} version of the proposal._\n"
         preamble += f" [ [Compare with previous version][diff{i+1}] ]\n"
-        preamble += " [ [Return to the latest version][latest] ]\n"
+        preamble += " [ [Return to the latest version][latest] ]\n\n"
         source_format = rev_metadata.get("format", "markdown")
         if source_format == "markdown":
             annotated_text = preamble + source_text + "\n" + revisions_refs
@@ -279,7 +279,7 @@ if revisions_list:
         preamble = f"_Comparing {prev_rev_date} with {rev_date}._\n"
         if i + 1 < nrevisions:
             preamble += f" [ [View this version][rev{i+1}] ]\n"
-        preamble += " [ [Return to the latest version][latest] ]\n"
+        preamble += " [ [Return to the latest version][latest] ]\n\n"
         formatted_text = markdown.markdown(preamble + revisions_refs)
         formatted_text += "\n\n"
         formatted_text += compare_source_texts(prev_source_text, source_text)
