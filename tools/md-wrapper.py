@@ -160,6 +160,8 @@ with open(source_file, 'r', encoding="utf-8") as f:
     metadata = read_metadata(f)
     source_text = f.read()
 
+latest_rev_date = metadata.get('revised-date', '')
+
 if "markdown-extensions" in metadata:
     for ext in metadata["markdown-extensions"].split(","):
         markdown_extensions.append(ext.strip())
@@ -223,9 +225,9 @@ if revisions_list:
             sys.stderr.write(f"Error {proc.returncode} from git rev-list\n")
             sys.exit(1)
         git_hashes.append(proc.stdout.strip())
-    git_hashes.append('HEAD')
 
     # Get the contents of the original version.
+    latest_source_text = source_text
     git_hash = git_hashes[0]
     cmd = ["git", "show", f"{git_hash}:{source_file}"]
     with subprocess.Popen(cmd, encoding="UTF-8", stdout=subprocess.PIPE) as proc:
@@ -250,39 +252,43 @@ if revisions_list:
     dest_rev_file = os.path.join(dest_dir, f"{basename}-orig{ext}")
     generate_html(template, formatted_text, metadata, dest_rev_file)
 
-    # Generate diff output for each later revision.
+    # Generate diff output and HTML for each later revision.
     for i in range(nrevisions):
         prev_source_text = source_text
         prev_rev_date = rev_date
 
         # Get the contents of the revision.
-        git_hash = git_hashes[i+1]
-        cmd = ["git", "show", f"{git_hash}:{source_file}"]
-        with subprocess.Popen(cmd, encoding="UTF-8", stdout=subprocess.PIPE) as proc:
-            rev_metadata = read_metadata(proc.stdout)
-            source_text = proc.stdout.read()
-
-        rev_date = rev_metadata.get('revised-date', revisions_list[i+1])
+        if i + 1 >= nrevisions:
+            source_text = latest_source_text
+            rev_date = latest_rev_date
+        else:
+            git_hash = git_hashes[i+1]
+            cmd = ["git", "show", f"{git_hash}:{source_file}"]
+            with subprocess.Popen(cmd, encoding="UTF-8", stdout=subprocess.PIPE) as proc:
+                rev_metadata = read_metadata(proc.stdout)
+                source_text = proc.stdout.read()
+            rev_date = rev_metadata.get('revised-date', revisions_list[i+1])
         metadata['revised-date'] = rev_date
 
         # Generate HTML for the revision.
-        if i + 1 >= nrevisions:
-            rev_date = "latest"
-        preamble = f"_This is the {rev_date} version of the proposal._\n"
-        preamble += f" [ [Compare with previous version][diff{i+1}] ]\n"
-        preamble += " [ [Return to the latest version][latest] ]\n\n"
-        source_format = rev_metadata.get("format", "markdown")
-        if source_format == "markdown":
-            annotated_text = preamble + source_text + "\n" + revisions_refs
-            formatted_text = markdown.markdown(annotated_text, extensions = markdown_extensions)
-        else:
-            formatted_text = markdown.markdown(preamble + revisions_refs)
-            formatted_text += "\n\n"
-            formatted_text += '<pre class="proposal">\n' + html.escape(source_text) + '</pre>\n'
-        dest_rev_file = os.path.join(dest_dir, f"{basename}-r{i+1}{ext}")
-        generate_html(template, formatted_text, metadata, dest_rev_file)
+        if i + 1 < nrevisions:
+            preamble = f"_This is the {rev_date} version of the proposal._\n"
+            preamble += f" [ [Compare with previous version][diff{i+1}] ]\n"
+            preamble += " [ [Return to the latest version][latest] ]\n\n"
+            source_format = rev_metadata.get("format", "markdown")
+            if source_format == "markdown":
+                annotated_text = preamble + source_text + "\n" + revisions_refs
+                formatted_text = markdown.markdown(annotated_text, extensions = markdown_extensions)
+            else:
+                formatted_text = markdown.markdown(preamble + revisions_refs)
+                formatted_text += "\n\n"
+                formatted_text += '<pre class="proposal">\n' + html.escape(source_text) + '</pre>\n'
+            dest_rev_file = os.path.join(dest_dir, f"{basename}-r{i+1}{ext}")
+            generate_html(template, formatted_text, metadata, dest_rev_file)
 
         # Compare with previous and generate HTML for the differences.
+        if i + 1 >= nrevisions:
+            rev_date = "latest"
         preamble = f"_Comparing {prev_rev_date} with {rev_date}._\n"
         if i + 1 < nrevisions:
             preamble += f" [ [View this version][rev{i+1}] ]\n"
