@@ -122,6 +122,10 @@ h3 {
   font-size: 100%;
 }
 
+#page-faq h2 {
+  font-size: 130%;
+}
+
 #page-faq dt {
   font-weight: bold;
   font-style: italic;
