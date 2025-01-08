@@ -8,8 +8,8 @@ Version 6. But as an exception, the `DW_AT_language_name` (0x90) and
 constants listed on this page, are fixed (as are the default lower bounds
 and version schemes). They may be used by DWARF Version 5 producers when
 emitting a CU DIE. Such producers must still also emit a
-`DW_AT_language` attribute as listed in [DWARF Language
-Codes][languages.html]._
+`DW_AT_language` attribute as listed in
+[DWARF Language Codes](languages.html)._
 
 [Issue 210419.1](issues/210419.1.html)
 introduced a way to specify languages and versions separately,
