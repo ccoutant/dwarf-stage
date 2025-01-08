@@ -9,8 +9,8 @@ by submitting a request. See the [Public Comment](comment.html) page.
 
 *Note:*
 [Issue 210419.1](issues/210419.1.html)
-introduced a way to separately specify languages and versions,
-and is expected to be adopted for DWARF Version 6.
+introduced a way to specify languages and versions separately,
+and will be adopted for DWARF Version 6.
 See [DWARF Version 6 Language and Version Codes](languages-v6.html)
 for the new codes.
 
