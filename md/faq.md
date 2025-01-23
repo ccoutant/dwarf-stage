@@ -8,9 +8,9 @@ Markdown-extensions: def_list
 
 What is DWARF?
 
-:   DWARF is a debugging format used to describe programs in C and other
-    similar programming languages. It is most widely associated with the
-    ELF object format but it has been used with other object file
+:   DWARF is a debugging format used to describe programs in many
+    procedural programming languages. It is most widely associated with
+    the ELF object format but it has been used with other object file
     formats.
 
 Why is it called DWARF? And why isn’t it spelled “Dwarf”?
@@ -27,14 +27,9 @@ Where did DWARF come from?
     the PLSIG (Programming Languages Special Interest Group) of Unix
     International.
 
-How can I submit a proposal to change or extend the dwarf-specificiation?
+How can I submit a proposal to change or extend the DWARF specificiation?
 
 :   Please see [Submitting A Comment](comment.html).
-
-Is there a movement from procedural languages to non-procedural languages in today’s application context?
-
-:   No. DWARF is designed to describe compiled procedural languages such
-    as C, C++, Java, Fortran, and similar languages.
 
 What advantages does DWARF have over STABS?
 
@@ -62,12 +57,12 @@ Is DWARF associated with XCOFF object format?
 
 What is the Software Licensing Agreement for DWARF?
 
-:   The DWARF standards are licensed under the
-    [GNU Free Documentation License][fsf].
+:   The DWARF specifications, from Version 3 onward, are licensed under
+    the [GNU Free Documentation License][fsf], V1.3, November 2008.
 
-[fsf]: https://fsf.org
+[fsf]: https://www.gnu.org/licenses/fdl-1.3.html
 
-You write that the DWARF standard (I mean the text) is under GNU FDL, but if you read read GNU FDL, you should have noticed that when something is released under GNU FDL it should be written in something which is widespread or at least readable as plain text.
+You write that the text of the DWARF standard is under GNU FDL, but if you read read GNU FDL, you should have noticed that when something is released under GNU FDL it should be written in something which is widespread or at least readable as plain text.
 
 :   The latest versions of the standard are written in LaTeX,
     and are freely available from a git repository
@@ -75,9 +70,9 @@ You write that the DWARF standard (I mean the text) is under GNU FDL, but if you
 
 ## DWARF Format
 
-How many `DW_TAG_compile_unit` entries per Compilation Unit Header?
+How many `DW_TAG_compile_unit` entries are allowed per compilation unit header?
 
-:   Each Compilation Unit Header should be followed by exactly one
+:   Each compilation unit header should be followed by exactly one
     `DW_TAG_compile_unit` or one `DW_TAG_partial_unit`, and the children of
     the `DW_TAG_compile_unit` or `DW_TAG_partial_unit` contain Debugging
     Information Entries for the unit. A `DW_TAG_compile_unit` or
@@ -98,15 +93,15 @@ Why doesn’t the line table ‘basic block’ register have a reset operation?
 
 How big is a `DW_FORM_ref_addr`?
 
-:   In DWARF3, `DW_FORM_ref_addr` is clearly defined as being an offset
-    into the .debug_info section so the reference value is the size of
-    an offset. In DWARF2 `DW_FORM_ref_addr` was (confusingly) defined as
-    being the size of an address on the target machine. The DWARF2
-    definition never made any sense and was a mistake in the DWARF2
-    specification: the field `DW_FORM_ref_addr` defines is an offset, not
-    an address.
+:   Starting with DWARF V3, `DW_FORM_ref_addr` is clearly defined
+    as being an offset into the `.debug_info` section, so the reference
+    value is the size of an offset. In DWARF V2, `DW_FORM_ref_addr` was
+    (confusingly) defined as being the size of an address on the target
+    machine. The DWARF V2 definition never made any sense and was a
+    mistake in the DWARF V2 specification: the field `DW_FORM_ref_addr`
+    defines is an offset, not an address.
 
-    Whether producing DWARF2 or DWARF3, please use the DWARF3 definition
+    If you are producing DWARF V2, please use the DWARF V3 definition
     of `DW_FORM_ref_addr`.
 
 What is a state machine which is used to decode the byte stream of line and file debug information?
@@ -135,27 +130,7 @@ What is the basic logic behind the extended, standard and special opcodes?
 
 ## Code and Technology
 
-Is there a posibility to download a C source code to parse a DWARF-2 file?
-
-:   TBA
-
-Where do you find examples in C and other langs of using the exception handling and other features. Great for programmers to be able to look at working examples.
-
-:   TBA
-
-How can I parse the sections of .debug_info and .debug_abbrev which belong in a file format?
-
-:   TBA
-
-Are there any tools available for editing, compacting, or selectively removing DWARF symbols from object files?
-
-:   TBA
-
-Why does my debugger quit soon as I start debugging?
-
-:   Please contact your debugger supplier.
-
-Is there any software that can read DWARF data and output the size and offset of struct fields (and class data members)?
+Is there downloadable code to parse a DWARF file?
 
 :   There is lots of information in DWARF and no tool presently does
     precisely this. Yet there are tools that make it fairly straightforward
@@ -197,8 +172,42 @@ Is there any software that can read DWARF data and output the size and offset of
         and verify the structural integrity of DWARF debug information.
         [llvm-dwarfdump][llvm-dwarfdump] is part of the [LLVM project][llvm].
 
+    -   pyelftools
+    
+        [pyelftools][pyelftools] is a pure Python library for parsing
+        and analysing ELF files and DWARF debugging information.
+
 [llvm-dwarfdump]: http://www.llvm.org/docs/CommandGuide/llvm-dwarfdump.html
 [llvm]: http://llvm.org/
+[pyelftools]: https://github.com/eliben/pyelftools
+
+Is there any software that can read DWARF data and output the size and offset of struct fields (and class data members)?
+
+:   TBA
+
+Where do you find examples in C and other langs of using the exception handling and other features. Great for programmers to be able to look at working examples.
+
+:   Please see Appendix D of the latest DWARF specification.
+
+Are there any tools available for editing, compacting, or selectively removing DWARF symbols from object files?
+
+:   The `dwz` utility, which is part of the GNU binutils package,
+    can do some amount of compacting.
+    
+    The split DWARF feature, introduced in DWARF V5, that can be used to
+    reduce the size of relocatable objects and executable files, while
+    retaining debug information.
+    
+    The [ELF object file format][elf] allows debug sections to be compressed.
+    
+    The `strip` and `objcopy` utilities in GNU binutils can be used
+    to selectively remove parts of the DWARF debugging information.
+
+[elf]: https://gabi.xinuos.com
+
+Why does my debugger quit soon as I start debugging?
+
+:   Please contact your debugger supplier.
 
 Where can I find a reference of the Dwarf debugging symbols produced by a GCC compiler on various platforms?
 
@@ -207,10 +216,6 @@ Where can I find a reference of the Dwarf debugging symbols produced by a GCC co
     compiler.
 
 Does Visual Studio .net support the DWARF debugging standard?
-
-:   TBA
-
-What’s the best C DWARF writer (API) around?
 
 :   TBA
 
