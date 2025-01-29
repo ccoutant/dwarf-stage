@@ -40,7 +40,7 @@ effort.  They (and their companies) have our thanks.
 * Mark Wielaard (Red Hat)
 * Brock Wyma (Intel)
 * Jian Xu (IBM)
-* Zoran Zaric (AMD)
+* Zoran Zaric (NVIDIA)
 
 Many others have also contributed to the development of the DWARF Standard.
 
