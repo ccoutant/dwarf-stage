@@ -81,7 +81,7 @@ How many `DW_TAG_compile_unit` entries are allowed per compilation unit header?
 Why doesn’t the line table ‘basic block’ register have a reset operation?
 
 :   It doesn’t need one.
-    
+
     The table is based on creating row entries, conceptually a row entry
     for every pc value in the executable text. All the booleans in the
     line table, such as `is_stmt`, `basic_block`, `end_sequence`,
@@ -173,17 +173,37 @@ Is there downloadable code to parse a DWARF file?
         [llvm-dwarfdump][llvm-dwarfdump] is part of the [LLVM project][llvm].
 
     -   pyelftools
-    
+
         [pyelftools][pyelftools] is a pure Python library for parsing
         and analysing ELF files and DWARF debugging information.
+
+    -   dyninst
+
+        [dyninst][dyninst] is a high level library which
+        makes the DWARF information more easily available.
+        In particular the symtabAPI is handy for combining
+        ELF and DWARF into a relatively easy to use higher
+        level abstraction.
 
 [llvm-dwarfdump]: http://www.llvm.org/docs/CommandGuide/llvm-dwarfdump.html
 [llvm]: http://llvm.org/
 [pyelftools]: https://github.com/eliben/pyelftools
+[dyninst]: https://github.com/dyninst/dyninst
 
 Is there any software that can read DWARF data and output the size and offset of struct fields (and class data members)?
 
-:   TBA
+:   There are a couple of options:
+
+    -   The *pahole* utility, part of the "[7 dwarves][7dwarves]" utilities
+        from Red Hat, is used to find alignment holes in
+        structures, and can pretty-print a C struct
+        annotated with offsets and sizes.
+
+    -   The *abidw* utility from [libabigail][libabigail] can print an XML
+        representation of a structure or class declaration.
+
+[7dwarves]: https://landley.net/kdocs/ols/2007/ols2007v2-pages-35-44.pdf
+[libabigail]: https://sourceware.org/libabigail/
 
 Where do you find examples in C and other langs of using the exception handling and other features. Great for programmers to be able to look at working examples.
 
@@ -193,13 +213,13 @@ Are there any tools available for editing, compacting, or selectively removing D
 
 :   The `dwz` utility, which is part of the GNU binutils package,
     can do some amount of compacting.
-    
+
     The split DWARF feature, introduced in DWARF V5, that can be used to
     reduce the size of relocatable objects and executable files, while
     retaining debug information.
-    
+
     The [ELF object file format][elf] allows debug sections to be compressed.
-    
+
     The `strip` and `objcopy` utilities in GNU binutils can be used
     to selectively remove parts of the DWARF debugging information.
 
@@ -209,15 +229,16 @@ Why does my debugger quit soon as I start debugging?
 
 :   Please contact your debugger supplier.
 
-Where can I find a reference of the Dwarf debugging symbols produced by a GCC compiler on various platforms?
+Where can I find a reference of the DWARF debugging symbols produced by a GCC compiler on various platforms?
 
 :   For information about how GCC or any other compiler implements
     DWARF, please contact the developer or distributor for that
     compiler.
 
-Does Visual Studio .net support the DWARF debugging standard?
+Does MS Visual Studio support the DWARF debugging standard?
 
-:   TBA
+:   No, Visual Studio uses a proprietary debug format based on the COFF
+    object file format.
 
 Is it possible to access local or global variables (i.e., getting their stored values) of a running program without stopping its execution using its debugging information?
 
@@ -233,3 +254,18 @@ Is it possible to access local or global variables (i.e., getting their stored v
     tell at any point when any given local variable is still live: by the
     time one has finally determined a variable is live it may have vanished
     or moved.
+
+Aside from debugging, what else can DWARF be used for?
+
+:   Some examples:
+
+    -   Static analysis; e.g., [dyninst][dyninst].
+
+    -   Understanding and optimizing code; e.g., the "[7 dwarves][7dwarves]"
+        utilities.
+
+    -   Performance tuning; e.g., [hpctoolkit][hpctoolkit] and the Linux
+        kernel's *perf* command.
+
+[dyninst]: https://github.com/dyninst/dyninst
+[hpctoolkit]: https://hpctoolkit.org/
