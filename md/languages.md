@@ -88,3 +88,4 @@ for the new codes.
 |`DW_LANG_Ruby`                  |0x0040|0                  |
 |`DW_LANG_Move`                  |0x0041|0                  |
 |`DW_LANG_Hylo`                  |0x0042|0                  |
+|`DW_LANG_V`                     |0x0043|0                  |

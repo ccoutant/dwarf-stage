@@ -2,14 +2,14 @@ Title: DWARF Version 6 Language and Version Codes
 
 # DWARF Version 6 Language and Version Codes
 
-_Note: The information on this page is part of the Draft of DWARF
-Version 6. But as an exception, the `DW_AT_language_name` (0x90) and
+*Note: The information on this page is part of the Draft of DWARF
+Version 6. As an exception, the `DW_AT_language_name` (0x90) and
 `DW_AT_language_version` (0x91) attributes, plus the `DW_LNAME`
 constants listed on this page, are fixed (as are the default lower bounds
 and version schemes). They may be used by DWARF Version 5 producers when
 emitting a CU DIE. Such producers must still also emit a
 `DW_AT_language` attribute as listed in
-[DWARF Language Codes](languages.html)._
+[DWARF Language Codes](languages.html).*
 
 [Issue 210419.1](issues/210419.1.html)
 introduced a way to specify languages and versions separately,
@@ -71,6 +71,7 @@ See the [Public Comment](comment.html) page.
 |Odin                        |`DW_LNAME_Odin`                      |0x002a|0                  |YYYYMM        |
 |P4                          |`DW_LNAME_P4`                        |0x002b|0                  |VVMMPP        |
 |Metal                       |`DW_LNAME_Metal`                     |0x002c|0                  |VVMMPP        |
+|V                           |`DW_LNAME_V`                         |0x002d|0                  |VVMMPP        |
 
 
 ## Version Schemes
