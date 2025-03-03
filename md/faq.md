@@ -62,7 +62,7 @@ What is the Software Licensing Agreement for DWARF?
 
 [fsf]: https://www.gnu.org/licenses/fdl-1.3.html
 
-You write that the text of the DWARF standard is under GNU FDL, but if you read read GNU FDL, you should have noticed that when something is released under GNU FDL it should be written in something which is widespread or at least readable as plain text.
+You write that the text of the DWARF standard is under GNU FDL, but if you read the GNU FDL, you should have noticed that when something is released under GNU FDL it should be written in something which is widespread or at least readable as plain text.
 
 :   The latest versions of the standard are written in LaTeX,
     and are freely available from a git repository
