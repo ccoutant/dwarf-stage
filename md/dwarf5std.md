@@ -8,6 +8,9 @@ It is an upward compatible extension to the previous version of the standard.
 
 Download the [DWARF Version 5 Standard (PDF)](doc/DWARF5.pdf).
 
+Errors and clarifications to the published specification have been collected
+on the [DWARF 5 Errata](errata-dwarf5.html) page.
+
 The major enhancements in DWARF Version 5 are:
 
 * Description of the objectives and rationale for the design and
