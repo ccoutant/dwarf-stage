@@ -141,11 +141,35 @@ Clarify meaning of relative paths.
 
 *Section 3.1.2 Skeleton Compilation Unit Entries, page 67*
 
+Change bullet items 6 and 7:
+
+> 6\. A `DW_AT_str_offsets` attribute, for indirect string
+> references from <span class="del">this</span> <span class="add">the</span>
+> skeleton compilation unit <span class="del">to a
+> (non-split) `.debug_str_offsets` section</span>.
+>
+> 7\. A `DW_AT_addr_base` attribute<span class="add">, for indirect references
+> from this skeleton compilation unit and from the
+> corresponding split full compilation unit (See Section 3.1.3)
+> to the compilation unit's contribution to the `.debug_addr` section.
+> *The `DW_AT_addr_base` attribute provides context that may be
+> necessary to interpret the contents of the corresponding
+> split DWARF object file.*</span>
+
 Add `DW_AT_rnglists_base` to list of attributes for a skeleton compilation unit.
 
-> <span class="add">8\. A `DW_AT_rnglists_base` attribute.</span>
+> <span class="add">8\. A `DW_AT_rnglists_base` attribute, for range list entry
+> references from this skeleton compilation unit to a
+> (non-split) `.debug_rnglists` section.</span>
 
-[Issue [200709.1][200709.1]]
+Remove the non-normative paragraph:
+
+> <span class="del">*The `DW_AT_addr_base` and `DW_AT_str_offsets_base_`
+> attributes provides context that may
+> be necessary to interpret the contents of the
+> corresponding split DWARF object file.*</span>
+
+[Issues [200709.1][200709.1], [250311.1][250311.1]]
 
 ---
 
@@ -200,7 +224,7 @@ Clarify use of call site entries for tail recursion and optimized-out calls.
 > `DW_TAG_call_site` entries describe normal and tail calls but not tail recursion
 > calls, while `DW_TAG_inlined_subroutine` entries describe inlined calls (see
 > Section 3.3.8 on page 81). Call site entries <span class="del">cannot</span>
-> <span class="add">without DW_AT_call_return_pc attribute may</span>
+> <span class="add">without a `DW_AT_call_return_pc` attribute may</span>
 > describe tail recursion or optimized out calls.
 
 [Issue [211103.1][211103.1]]
@@ -633,6 +657,22 @@ In Table 7.5, change class for `DW_AT_call_origin` to reference.
 
 ---
 
+*Section 7.5.5 Classes and Forms, pages 215–216*
+
+In the first bullet item under `loclist`, add reference to the `.dwo` section:
+
+> - An index into the `.debug_loclists` <span class="add">or `.debug_loclists.dwo`</span>
+> section (`DW_FORM_loclistx`)....
+
+In the first bullet item under `rnglist`, add reference to the `.dwo` section:
+
+> - An index into the `.debug_rnglists` <span class="add">or `.debug_rnglists.dwo`</span>
+> section (`DW_FORM_rnglistx`)....
+
+[Issue [250311.1][250311.1]]
+
+---
+
 *Section 7.5.5 Classes and Forms, page 217*
 
 Remove text about references from one module to another.
@@ -779,19 +819,6 @@ and remove first paragraph on page 393.
 
 [Issue [211102.1][211102.1]]
 
----
-
-*Section F.1 Overview, page 395*
-
-In Table F.1, add checkmark in Skeleton column for `DW_AT_rnglists_base`.
-
-> Attribute | ... | Skeleton | Split Full | Split Type
-> --------- | --- | :------: | :--------: | :--------:
-> `DW_AT_loclists_base` | | | |
-> `DW_AT_rnglists_base` | | <span class="add">✓</span> | |
-> `DW_AT_str_offsets_base` | | ✓ | |
-
-[Issue [240618.2][240618.2]]
 
 [171103.1]: https://dwarfstd.org/issues/171103.1.html
 [171130.1]: https://dwarfstd.org/issues/171130.1.html
@@ -824,6 +851,6 @@ In Table F.1, add checkmark in Skeleton column for `DW_AT_rnglists_base`.
 [230329.1]: https://dwarfstd.org/issues/230329.1.html
 [230808.1]: https://dwarfstd.org/issues/230808.1.html
 [240320.2]: https://dwarfstd.org/issues/240320.2.html
-[240618.2]: https://dwarfstd.org/issues/240618.2.html
 [241231.1]: https://dwarfstd.org/issues/241231.1.html
 [241231.2]: https://dwarfstd.org/issues/241231.2.html
+[250311.1]: https://dwarfstd.org/issues/250311.1.html
