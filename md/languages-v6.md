@@ -73,6 +73,7 @@ See the [Public Comment](comment.html) page.
 |Metal                       |`DW_LNAME_Metal`                     |0x002c|0                  |VVMMPP        |
 |V                           |`DW_LNAME_V`                         |0x002d|0                  |VVMMPP        |
 |Algol 68                    |`DW_LNAME_Algol68`                   |0x002e|1                  |YYYY          |
+|Nim                         |`DW_LNAME_Nim`                       |0x002f|0                  |VVMMPP        |
 
 
 ## Version Schemes
