@@ -344,6 +344,15 @@ Delete accidental LaTeX markup.
 
 ---
 
+*Section 6.1.1.4.7 Abbreviations Table, page 147*
+
+In Table 6.1, the meaning of `DW_IDX_parent` should read "Offset of the parent
+entry relative to the start of entry pool."
+
+[Issue [250131.1][250131.1]]
+
+---
+
 *Section 6.2 Line Number Information, page 149*
 
 Clarify the compression technique for the line number program.
@@ -853,4 +862,5 @@ and remove first paragraph on page 393.
 [240320.2]: https://dwarfstd.org/issues/240320.2.html
 [241231.1]: https://dwarfstd.org/issues/241231.1.html
 [241231.2]: https://dwarfstd.org/issues/241231.2.html
+[250131.1]: https://dwarfstd.org/issues/250131.1.html
 [250311.1]: https://dwarfstd.org/issues/250311.1.html
