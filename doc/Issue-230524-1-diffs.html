@@ -149,12 +149,13 @@ represents a mapping from bits in the half-open range <em>[S,
 E)</em> of the program object onto a location descriptor <em>L</em>.
 The offset <em>D</em> in a composite location descriptor refers
 to a bit position within the program object, selects a
-mapping where <em>S &lt;= D &lt; E</em>, and translates to the location
+mapping where <em>S ≤ D &lt; E</em>, and translates to the location
 <em>L</em> with an additional offset of <em>D - S</em> applied. In a
 composite location descriptor, each component tuple
 represents a disjoint range of bits (i.e., the ranges may
-not overlap). Bits not covered by any tuple are mapped to
-undefined storage.
+not overlap).
+The offset must be less than the largest value of <em>E</em>
+among the tuples.
 <em>In the process of fetching the value from a composite
 location, the consumer may need to reassemble bits from
 more than one of the mappings.</em></span></p>
@@ -821,16 +822,16 @@ by the ABI authoring committee for each architecture.</em></p>
 The <code>DW_OP_reg&lt;n&gt;</code> operations encode the names of up to 32
 registers, numbered from 0 through 31, inclusive. <span class="del">The object
 addressed is in register <em>n</em>.</span>
-<span class="add">A location is pushed on the stack for the
-register’s storage bank with an offset of 0.</span></p>
+<span class="add">A location descriptor that names the designated register,
+with an offset of 0, is formed and pushed on the stack.</span></p>
 </li>
 <li>
 <p><code>DW_OP_regx</code><br />
 The <code>DW_OP_regx</code> operation has a single
 unsigned LEB128 literal
 operand that encodes the name of a register.
-<span class="add">A location is pushed on the stack for the
-register’s storage bank with an offset of 0.</span></p>
+<span class="add">A location descriptor that names the designated register,
+with an offset of 0, is formed and pushed on the stack.</span></p>
 </li>
 </ol>
 <p><em>These operations name a register <span class="del">location</span>,
@@ -839,7 +840,7 @@ fetch the contents of a register, it is necessary to use
 one of the register based addressing operations, such as
 <code>DW_OP_bregx</code> (Section 3.7),
 <span class="add">a register value operation, such as
-<code>DW_OP_regval</code> (Section 3.4),
+<code>DW_OP_regval_type</code> (Section 3.4),
 or a <code>DW_OP_reg</code> operation followed by a derefencing operation
 (Section 3.12)</span>.</em></p>
 <h2><span class="del">2.6.1.1.1</span> 3.9 Undefined Locations</h2>
@@ -863,6 +864,16 @@ that leaves no elements on the stack also produces an undefined location.
 </li>
 </ol>
 <h2><span class="del">2.6.1.1.4</span> 3.10 Implicit Locations</h2>
+<p><em>DWARF location <span class="del">descriptions</span> <span class="add">expressions</span>
+are intended to yield the <strong>location</strong> of a
+value rather than the value itself. An optimizing compiler may perform a
+number of code transformations where it becomes impossible to give a
+location for a value, but it remains possible to describe the value
+itself. Section 3.8 describes operators that
+can be used to describe the location of a value when that value exists
+in a register but not in memory. The operations in this section are used
+to describe values that exist neither in memory nor in a single
+register.</em></p>
 <p>An implicit location <span class="del">description</span>
 represents a piece or all
 of an object which has no actual location but whose contents
@@ -877,10 +888,9 @@ or is computed from other locations and values in the program.</p>
 The <code>DW_OP_implicit_value</code> operation specifies an immediate value
 using two operands: an unsigned LEB128 length, followed by a
 sequence of bytes of the given length that contain the value.
-<span class="add">A location is formed for an implicit
-storage bank which contains the given byte sequence. The
-offset of the implicit location is set to 0, and is pushed
-onto the stack.</span></p>
+<span class="add">A location descriptor <code>L</code> is formed for a block of implicit
+storage which contains the given byte sequence.
+The offset of <code>L</code> is set to 0, and <code>L</code> is pushed onto the stack.</span></p>
 </li>
 <li>
 <p><code>DW_OP_stack_value</code><br />
@@ -891,9 +901,11 @@ and is at the top of the DWARF expression stack. <span class="del">In this form
 of location description, the DWARF expression represents the
 actual value of the object, rather than its location.
 The <code>DW_OP_stack_value</code> operation terminates the expression.</span>
-<span class="add">A location is pushed on the stack for an implicit storage
-bank containing the value represented using the encoding and byte order of
-the value’s type and with an offset of 0.</span></p>
+<span class="add">The value <code>V</code> on top of the stack is popped, and
+a location descriptor <code>L</code> is formed for a block of implicit storage
+containing the value <code>V</code>, represented using the encoding and byte order of
+the value’s type.
+The offset of <code>L</code> is set to 0 and <code>L</code> is pushed onto the stack.</span></p>
 </li>
 <li>
 <p><code>DW_OP_implicit_pointer</code><br />
@@ -922,7 +934,7 @@ in the <code>.debug_info</code> section of the current executable
 or shared object file.
 The second operand, <span class="add"><code>B</code>,</span> is a
 signed LEB128 number.</p>
-<p><span class="add">An implicit storage location <code>LP</code> is created for the
+<p><span class="add">An implicit storage location descriptor <code>LP</code> is created for the
 location of the pointer object <code>P</code>, and the location <code>LV</code> of
 the object <code>V</code> is obtained from <code>D</code>. <code>LP</code> describes the
 location of <code>P</code>, with an offset of 0, and the value in that
@@ -944,52 +956,42 @@ the pointer described by the original DWARF expression
 containing the <code>DW_OP_implicit_pointer</code> operation.</em></p>
 </li>
 </ol>
-<p><em>DWARF location <span class="del">descriptions</span> <span class="add">expressions</span>
-are intended to yield the <strong>location</strong> of a
-value rather than the value itself. An optimizing compiler may perform a
-number of code transformations where it becomes impossible to give a
-location for a value, but it remains possible to describe the value
-itself. Section 3.8 describes operators that
-can be used to describe the location of a value when that value exists
-in a register but not in memory. The operations in this section are used
-to describe values that exist neither in memory nor in a single
-register.</em></p>
 <h2><span class="del">2.6.1.2</span> 3.11 Composite Locations</h2>
 <p><span class="del">A composite location description describes an object or
 value which may be contained in part of a register or stored
 in more than one location. Each piece is described by a
-composition operation<span class="del">, which does not compute a value nor
-store any result on the DWARF stack</span>. There may be one or
+composition operation, which does not compute a value nor
+store any result on the DWARF stack. There may be one or
 more composition operations in a single composite location
-description.</span></p>
-<p><span class="add">A composite location expression describes the location an object or
-value which may be contained in zero or more contiguous parts, where
-each specifies the location and size of the part. The composite’s
-storage bank size is the sum of the sizes of the parts. The location of
-each of the parts can be any kind of storage bank. For example, each
-part could be a piece of a different (or same) register, memory,
-implicit or undefined storage bank. A composite location is created by
-using one or more composite operations to add each of the pieces.</span></p>
-<p>A series of <span class="del">such</span> <span class="add">piece</span>
-operations <span class="add">(<code>DW_OP_piece</code> or <code>DW_OP_bit_piece</code>)</span>
-describes the parts of a value in <span class="del">memory address</span>
-<span class="add">storage</span> order.
-<span class="add">Each piece operation pops a location <code>A</code> from the stack and updates the
-composite location <code>B</code> in the preceding element of the stack by
-appending the new piece described by <code>A</code>.</span></p>
+description. A series of such operations describes the parts of a value
+in memory address order.</span></p>
 <p><span class="del">Each composition operation is immediately preceded by a simple
 location description which describes the location where part
 of the resultant value is contained.</span></p>
-<p><span class="add">A composite location may be formed from several simple or composite
-location parts by the composition operations described in this
-section. Each part’s location describes the location of one piece of
-the object; each composition operation describes which part of the
-object is located there.</span></p>
+<p><span class="add">A composite location descriptor represents the
+location of an object or value that does not exist in a
+single block of contiguous storage
+<em>(e.g., as the result of compiler optimization where part of the
+object is promoted to a register)</em>.
+It consists of a set of tuples (as described in Section 2.5),
+where each tuple describes a range of bits from the object
+and holds a location descriptor for that range of bits.</span></p>
+<p><span class="add">The piece operations (<code>DW_OP_piece</code> and <code>DW_OP_bit_piece</code>) in this
+section are used to build a composite location descriptor
+in storage order, one piece at a time.
+Each piece operation expects a location descriptor <code>LP</code> at the top of the stack,
+and a composite location descriptor <code>LC</code> in the preceding element
+on the stack. It pops those two location descriptors and
+extends <code>LC</code> by adding a new mapping tuple <em>(SP, EP, LP)</em>, where <em>SP</em> is equal
+to the largest value of <em>E</em> from among the existing mapping tuples of <code>LC</code>,
+and <em>EP</em> is determined by the size operand of the piece operation.
+The extended location descriptor <code>LC</code> is pushed onto the stack.
+When adding a piece to an empty composite, <em>SP</em> is 0.</span></p>
 <ol>
 <li>
 <p><span class="add"><code>DW_OP_composite</code></span><br />
 <span class="add">The <code>DW_OP_composite</code> operator has no operands. It pushes a new, empty,
-composite location onto the stack, with an offset of 0.</span></p>
+composite location descriptor onto the stack, with an offset of 0.</span></p>
 <p><span class="add"><em>This operator is provided so that a new series of
 piece operations can be started to form a composite location when
 the state of the stack is unknown (e.g., following a <code>DW_OP_call\*</code>
@@ -1001,12 +1003,15 @@ than add to a previous composite location on the stack).</em></span></p>
 The <code>DW_OP_piece</code> operation takes a
 single operand, which is an
 unsigned LEB128 number.
-The number describes the size, in bytes,
-of the piece of the object referenced by <span class="del">the preceding simple
-location description</span> <span class="add">the location <code>A</code> on the top of the stack</span>.
-If the piece is located in a register,
-but does not occupy the entire register, the placement of
-the piece within that register is defined by the ABI.</p>
+The number describes the size <span class="add"><em>N</em></span>, in bytes,
+of the piece of the object
+<span class="del">referenced by the preceding simple location description</span>
+<span class="add">to be appended to the composite <code>LC</code>.
+The <em>EP</em> value of the new tuple is set to <em>SP + N × 8</em>.</span>.</p>
+<p>If <span class="del">the piece is located in a register,</span>
+<span class="add"><code>LP</code> is a register location,</span>
+but <span class="add">the piece</span> does not occupy the entire register,
+the placement of the piece within that register is defined by the ABI.</p>
 <p><em>Many compilers store a single variable in sets of registers,
 or store a variable partially in memory and partially in
 registers. <code>DW_OP_piece</code> provides a way of describing how large
@@ -1016,12 +1021,14 @@ refers to.</em></p>
 <li>
 <p><code>DW_OP_bit_piece</code><br />
 The <code>DW_OP_bit_piece</code> operation takes two operands.
-The first is an unsigned LEB128 number that gives the size, in bits,
-of the piece. The second is an
-unsigned LEB128 number that
-gives the offset in bits from the location defined by
-<span class="del">the preceding DWARF location description</span>
-<span class="add">the location <code>A</code> on the top of the stack</span>.</p>
+The first is an unsigned LEB128 number that gives the size
+<span class="add"><em>N</em></span>, in bits,
+of the piece <span class="add">to be appended</span>.
+The second is an unsigned LEB128 number that
+gives the offset in bits
+<span class="del">from the location defined by the preceding DWARF location description</span>
+<span class="add">to be applied to the location <code>LP</code>.
+The <em>EP</em> value of the new tuple is set to <em>SP + L</em></span>.</p>
 <p>Interpretation of the offset depends on the location <span class="del">description</span>.
 If the location <span class="del">description</span> is
 <span class="del">empty</span> <span class="add">an undefined location</span> (see Section {undefinedlocations}),
@@ -1055,9 +1062,9 @@ that the piece is undefined, for example because it has been optimized away.</sp
 additional rules apply to piece operations:</span></p>
 <ul>
 <li>
-<p><span class="add">If <code>A</code> is a non-composite location (or convertible to
+<p><span class="add">If <code>LP</code> is a non-composite location (or convertible to
 one) and is the only element on the stack, the result
-is a new composite location with the single piece <code>A</code> (as
+is a new composite location with the single piece <code>LP</code> (as
 if <code>DW_OP_composite DW_OP_swap</code> had been processed
 immediately prior to the piece operation).
 <em>This rule supports the first piece operation in a DWARF 5 expression.</em></span></p>
@@ -1072,12 +1079,14 @@ undefined piece.
 first piece of a composite.</em></span></p>
 </li>
 <li>
-<p><span class="add">If the top of the stack <code>A</code> is a composite location, and is the only
-element on the stack (i.e., <code>B</code> does not exist), an undefined location
-is pushed implicitly (as if <code>DW_OP_undefined</code> had been processed
-immediately prior to the piece operation), whereupon the composite <code>A</code>
-becomes <code>B</code> and the undefined location is now <code>A</code>. The result is the
-addition of an undefined piece to the existing composite location.
+<p><span class="add">If the top of the stack is a composite location, and is
+the only element on the stack, an undefined location is
+pushed implicitly (as if <code>DW_OP_undefined</code> had been
+processed immediately prior to the piece operation),
+whereupon the composite on top of the stack is taken as
+<code>LC</code> and the undefined location is <code>LP</code>. The result is the
+addition of an undefined piece to the existing composite
+location.
 <em>This rule supports the empty piece operation in DWARF 5 when it is not the
 first piece of a composite.</em></span></p>
 </li>
