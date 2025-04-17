@@ -594,10 +594,6 @@ non-normative paragraph.
 
 In Table 7.3, `DW_TAG_hi_user` should be 0xffff, but is rendered in the PDF with spaces.
 
-*Section 7.5.4 Attribute Encodings, page 212*
-
-In Table 7.5, `DW_AT_hi_user` should be 0x3fff, but is rendered in the PDF with spaces.
-
 [Issue [180613.1][180613.1]]
 
 ---
@@ -606,49 +602,49 @@ In Table 7.5, `DW_AT_hi_user` should be 0x3fff, but is rendered in the PDF with 
 
 Clarify the descriptions of `DW_FORM_indirect` and `DW_FORM_implicit_const`.
 
-Finally, the child encoding is followed by a series of attribute specifications. Each
-attribute specification consists of two parts
-<span class="add">(except for `DW_FORM_implicit_const` and `DW_FORM_indirect`, see below)</span>.
-The first part is an unsigned LEB128
-number representing the attribute’s name. The second part is an unsigned
-LEB128 number representing the attribute’s form. The series of attribute
-specifications ends with an entry containing 0 for the name and 0 for the form.
-
-<span class="del">The attribute form `DW_FORM_indirect` is a special case. For attributes with this
-form, the attribute value itself in the `.debug_info` section begins with an
-unsigned LEB128 number that represents its form. This allows producers to
-choose forms for particular attributes dynamically, without having to add a new
-entry to the abbreviations table.</span>
-
-<span class="del">The attribute form `DW_FORM_implicit_const` is another special case. For
-attributes with this form, the attribute specification contains a third part, which is
-a signed LEB128 number. The value of this number is used as the value of the
-attribute, and no value is stored in the `.debug_info` section.</span>
-
-<span class="add">For attributes with the form `DW_FORM_implicit_const`, in
-addition to the attribute name and form values, the
-attribute specification contains a third part, which is a
-signed LEB128 number. The value of this number is used as
-the value of the attribute.</span>
-
-<span class="add">For attributes with the form
-`DW_FORM_indirect`, the actual attribute form value itself is
-in the `.debug_info` section which begins with an unsigned
-LEB128 number that specifies the actual form, followed by
-the value according to that form. This allows producers to
-choose forms for particular attributes dynamically, without
-having to add a new entry to the abbreviations table.</span>
-
-<span class="add">If the actual attribute form is
-`DW_FORM_implicit_const`, the form is (still) followed by a
-signed LEB128 number.</span>
-
-<span class="add">If the actual attribute form is itself
-`DW_FORM_indirect`, the indirection repeats. There may be one
-or more occurrences of `DW_FORM_indirect` in sequence until a
-non-`DW_FORM_indirect` form is reached. The sequence of
-`DW_FORM_indirect` forms does not have any effect other than
-to use up space.</span>
+> Finally, the child encoding is followed by a series of attribute specifications. Each
+> attribute specification consists of two parts
+> <span class="add">(except for `DW_FORM_implicit_const` and `DW_FORM_indirect`, see below)</span>.
+> The first part is an unsigned LEB128
+> number representing the attribute’s name. The second part is an unsigned
+> LEB128 number representing the attribute’s form. The series of attribute
+> specifications ends with an entry containing 0 for the name and 0 for the form.
+> 
+> <span class="del">The attribute form `DW_FORM_indirect` is a special case. For attributes with this
+> form, the attribute value itself in the `.debug_info` section begins with an
+> unsigned LEB128 number that represents its form. This allows producers to
+> choose forms for particular attributes dynamically, without having to add a new
+> entry to the abbreviations table.</span>
+> 
+> <span class="del">The attribute form `DW_FORM_implicit_const` is another special case. For
+> attributes with this form, the attribute specification contains a third part, which is
+> a signed LEB128 number. The value of this number is used as the value of the
+> attribute, and no value is stored in the `.debug_info` section.</span>
+> 
+> <span class="add">For attributes with the form `DW_FORM_implicit_const`, in
+> addition to the attribute name and form values, the
+> attribute specification contains a third part, which is a
+> signed LEB128 number. The value of this number is used as
+> the value of the attribute.</span>
+> 
+> <span class="add">For attributes with the form
+> `DW_FORM_indirect`, the actual attribute form value itself is
+> in the `.debug_info` section which begins with an unsigned
+> LEB128 number that specifies the actual form, followed by
+> the value according to that form. This allows producers to
+> choose forms for particular attributes dynamically, without
+> having to add a new entry to the abbreviations table.</span>
+> 
+> <span class="add">If the actual attribute form is
+> `DW_FORM_implicit_const`, the form is (still) followed by a
+> signed LEB128 number.</span>
+> 
+> <span class="add">If the actual attribute form is itself
+> `DW_FORM_indirect`, the indirection repeats. There may be one
+> or more occurrences of `DW_FORM_indirect` in sequence until a
+> non-`DW_FORM_indirect` form is reached. The sequence of
+> `DW_FORM_indirect` forms does not have any effect other than
+> to use up space.</span>
 
 [Issue [221114.1][221114.1]]
 
@@ -663,6 +659,14 @@ In Table 7.5, change class for `DW_AT_call_origin` to reference.
 > `DW_AT_call_origin` | 0x7f | <span class="del">exprloc</span> <span class="add">reference</span>
 
 [Issue [171103.1][171103.1]]
+
+---
+
+*Section 7.5.4 Attribute Encodings, page 212*
+
+In Table 7.5, `DW_AT_hi_user` should be 0x3fff, but is rendered in the PDF with spaces.
+
+[Issue [180613.1][180613.1]]
 
 ---
 
