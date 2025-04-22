@@ -13,50 +13,58 @@
 <h2><span class="del">2.5 DWARF Expressions [Now Chapter 3]</span></h2>
 <h2><span class="del">2.6 Location Descriptions [Now Chapter 3]</span></h2>
 <h2><span class="add">2.5 Values and Locations [NEW]</span></h2>
-<p><span class="add">A DWARF expression is evaluated in a context that determines
-whether its result is expected to be a value or a location
-descriptor. Expressions that are expected to produce a
-location descriptor are called “location expressions.”</span></p>
+<p><span class="add">As described in Section 2.2, DWARF attributes may have
+different classes of values. In many cases, attribute values
+directly provide the numeric value of a property such as
+bounds of an array, the size of a type, the value of a
+named constant in the program, or a string value such as
+the name of a variable or type.
+In other cases, they provide the <em>location</em> of a data
+object, such as the address of a variable or common block
+(see Section 4.1), instead of directly providing the value
+of the object.</span></p>
+<p><span class="add">The attribute value classes <em>constant</em> and <em>string</em> are used
+to provide static values for properties, but often the
+values need to be computed dynamically. The classes
+<em>exprval</em> and <em>vallist</em> indicate that the attribute value is
+to be computed by evaluating a DWARF expression (described
+in Chapter 3).</span></p>
+<p><span class="add">A DWARF expression of class <em>exprval</em> can be used to compute
+a value that cannot be given statically, such as the upper
+bound of a dynamic array.</span></p>
+<p><span class="add">Sometimes, an attribute value may depend on the program
+counter, such as the loop vectorization factor. A value list
+(see Section 3.17), encoded using class <em>vallist</em>, can be
+used in this case. A value list is a list of DWARF
+expressions, each associated with a range of program
+counters.</span></p>
+<p><span class="add">The class <em>address</em> is used to provide a static
+memory address for an object located in memory, and the
+classes <em>exprloc</em> and <em>loclist</em> indicate that the location
+of an object is to be computed by evaluating a DWARF
+expression. In these cases, where the DWARF expression is
+expected to produce a location, the expression is called a
+“location expression.”</span></p>
 <p><span class="add"><em>(In DWARF 5, the term “location description” was used to
 refer both to a sequence of DWARF operations that evaluates
 to a location, and to the result of that evaluation. For
 DWARF 6, we use the terms “location expression” for the
-expression and “location descriptor” for the result of
-evaluating the expression. A location descriptor describes
-the location of an object.)</em></span></p>
-<p><span class="add">Values on the stack are typed, and can represent a value of any
-supported base type of the target machine, or of the generic type,
-which is an integral type that has the size of an address in the
-default address space on the target machine, and unspecified
-signedness.</span></p>
-<p><span class="add"><em>Debugging information must provide consumers a way to
-find the location of program variables, determine the bounds of dynamic
-arrays and strings, and possibly to find the base address of a
-subroutine’s stack frame or the return address of a subroutine.
-Furthermore, to meet the needs of recent computer architectures and
-optimization techniques, debugging information must be able to describe
-the location of an object whose location changes over the object’s
-lifetime.</em></span></p>
-<p><span class="add">Information about the location of program objects is provided by
-location expressions and location lists.</span></p>
-<p><span class="add">A <strong>location expression</strong> is a DWARF expression yielding a
-single location descriptor. These are sufficient for describing the
-location of any object as long as its lifetime is either
-static or the same as the lexical block that owns it,
-excluding any prologue or epilogue ranges, and it does not
-move during its lifetime. As the value of an attribute, a
-location expression is encoded using class <code>locexpr</code>.</span></p>
-<p><span class="add">A <strong>location list</strong> describes objects that have a limited
-lifetime or change their location during their lifetime. A
+expression and “location” for the result of
+evaluating the expression.)</em></span></p>
+<p><span class="add">The class <em>exprloc</em> is used to provide a location
+expression that yields a single location. This is
+sufficient to describe the location of an object whose
+lifetime is either static or the same as the lexical block
+that owns it (excluding any prologue or epilogue ranges),
+and that does not move during its lifetime.</span></p>
+<p><span class="add">A location list (see Section 3.18), encoded using class
+<em>loclist</em>, describes objects that have a limited lifetime
+or that change their location during their lifetime. A
 location list is a list of location expressions, each
-associated with a range of program counters. Location
-lists are described in Section 3.18. As the value of an
-attribute, a location list is encoded using class
-<code>loclist</code> (which serves as an index into a separate
-section containing location lists).</span></p>
+associated with a range of program counters.</span></p>
 <p><span class="add">A location list may have overlapping PC ranges, and thus
-may yield more than one location descriptor. In these cases, the
-object value stored in each location is expected to be the same
+may yield multiple locations. In this case, the object
+value stored in each location is expected to be the same
 (except for uninitialized/undefined parts of the value).</span></p>
 <p><span class="add"><em>A location list that yields multiple locations can be
 used to describe objects that reside in more than one
@@ -66,10 +74,10 @@ example, a value that is only read may be promoted from
 memory to a register for some region of code, but later
 code may revert to reading the value from memory as the
 register may be used for other purposes.</em></span></p>
-<p><span class="add">When given multiple locations, a consumer can read the
+<p><span class="add">When given multiple locations, a consumer may read the
 object’s value from any of those locations (since they all
-refer to storage that should contain the same value), but must write
-any changed value to all the locations.</span></p>
+refer to storage that should contain the same value), but
+must write any changed value to all the locations.</span></p>
 <p><span class="add">DWARF can describe the location of program objects in
 several kinds of storage, such as a memory address space or
 a register. Each kind of storage is treated as a linear
@@ -81,19 +89,19 @@ architecture and the ABI.
 numbered within bytes and words from least-significant
 to most-significant (right-to-left), while on a big-endian
 architecture, bits are numbered left-to-right.</em></span></p>
-<p><span class="add">A location descriptor names a block of storage and a
+<p><span class="add">A location names a block of storage and a
 (non-negative, zero-based) bit offset relative to the start
 of that storage. It gives the location of the program
 object, which occupies a sequence of contiguous bits
-starting at that location. A location descriptor does not
+starting at that location. A location does not
 provide the size of the object, which is typically
 obtained from its type attribute.</span></p>
-<p><span class="add">DWARF can describe locations in five kinds of storage:</span></p>
+<p><span class="add">DWARF can describe locations in four kinds of storage:</span></p>
 <ul>
 <li>
-<p><span class="add"><strong>Memory storage.</strong>
+<p><span class="add">Memory.
 Corresponds to the target architecture memory address
-spaces. The location descriptor names an address space and
+spaces. The location names an address space and
 provides an address within the address space as a bit
 offset. The offset must be less than the size (in bits) of
 the address space. There is always a default address
@@ -103,74 +111,48 @@ address spaces.
 combined with a bit offset within the byte or word.)</em></span></p>
 </li>
 <li>
-<p><span class="add"><strong>Register storage.</strong>
+<p><span class="add">Registers.
 Corresponds to the target architecture registers. The
-location descriptor names a register and provides a bit
+location names a register and provides a bit
 offset within the register. The offset must be less than
 the size (in bits) of the register.</span></p>
 </li>
 <li>
-<p><span class="add"><strong>Undefined storage.</strong>
+<p><span class="add">Undefined storage.
 Indicates no value is available, as when a variable has
-been optimized out. The location descriptor names an
+been optimized out. The location names an
 imaginary block of storage that cannot be read or written.
 The offset within this block of storage must be less than
 the size of the largest address space, but has no effect.</span></p>
 </li>
 <li>
-<p><span class="add"><strong>Implicit storage.</strong>
+<p><span class="add">Implicit storage.
 Corresponds to fixed values that can only be read, as when
 a variable has been optimized out but can nevertheless be
 rematerialized from program context. The location
-descriptor names a block of imaginary, or virtual, storage
+names a block of imaginary, or virtual, storage
 and provides a bit offset within the block. The block is
 the same size as the fixed value that it holds, and the
 offset must be less than the size (in bits) of the block.</span></p>
 <p><span class="add">A special form of implicit storage, created by the
 <code>DW_OP_implicit_pointer</code> operator (see Section 3.10),
-holds a virtual reference to a secondary location
-descriptor. Its size is the size of a pointer in the
+holds a virtual reference to a secondary location.
+Its size is the size of a pointer in the
 default memory address space, but no physical pointer is
 available. Reading (i.e., dereferencing) the location
-produces the secondary location descriptor. Because the
+produces the secondary location. Because the
 contents of the storage cannot be represented as a
 sequence of bits, an offset other than 0 has no meaning
 and the location cannot be read.</span></p>
 </li>
-<li>
-<p><span class="add"><strong>Composite storage.</strong>
-DWARF can also describe composite storage, in which a
-program object is mapped to a mixture of locations in
-different kinds of storage, as when a field of a structure
-or a slice of an array is promoted to a register while the
-rest remains in memory. A composite location descriptor is
-a set of tuples of the form <em>(S, E, L)</em>, where each tuple
-represents a mapping from bits in the half-open range <em>[S,
-E)</em> of the program object onto a location descriptor <em>L</em>.
-The offset <em>D</em> in a composite location descriptor refers
-to a bit position within the program object, selects a
-mapping where <em>S ≤ D &lt; E</em>, and translates to the location
-<em>L</em> with an additional offset of <em>D - S</em> applied. In a
-composite location descriptor, each component tuple
-represents a disjoint range of bits (i.e., the ranges may
-not overlap).
-The offset must be less than the largest value of <em>E</em>
-among the tuples.
-<em>In the process of fetching the value from a composite
-location, the consumer may need to reassemble bits from
-more than one of the mappings.</em></span></p>
-</li>
 </ul>
-<p><span class="add">An implicit conversion between a memory location and a value
-may happen during the execution of any operation or when
-evaluation of the expression is completed. If a location is
-expected, but the result is a value, the value is implicitly
-treated as a memory address in the default address space,
-and converted to a memory location. If a value is expected,
-and the result is an addressable memory location (i.e., if
-the offset is a multiple of the byte or word size) in the
-default address space, the address is implicitly converted
-to a value of the generic type.</span></p>
+<p><span class="add">DWARF can also describe composite locations (see Section
+3.11), where different pieces of a program object map to different
+locations, as when a field of a structure or a slice of an
+array is promoted to a register while the rest remains in
+memory.</span></p>
+<p>…</p>
+<hr />
 <h1>Chapter 3: DWARF Expressions</h1>
 <p>DWARF expressions describe how to compute a value or
 specify a location. They are expressed in
@@ -193,6 +175,24 @@ that has the size of an address in the default address space
 on the target machine, and unspecified signedness.</span></p>
 <p><span class="del"><em>The generic type is the same as the unspecified type used for stack
 operations defined in DWARF Version 4 and before.</em></span></p>
+<p><span class="add">An implicit conversion between a memory location and a value
+may happen during the execution of any operation or when
+evaluation of the expression is completed. If a location is
+expected, but the result is a value, the value is implicitly
+treated as a memory address in the default address space,
+and converted to a memory location. If a value is expected,
+and the result is an addressable memory location (i.e., if
+the offset is a multiple of the byte or word size) in the
+default address space, the address is implicitly converted
+to a value of the generic type.</span></p>
+<p><span class="del"><em>Debugging information must provide consumers a way to
+find the location of program variables, determine the bounds of dynamic
+arrays and strings, and possibly to find the base address of a
+subroutine’s stack frame or the return address of a subroutine.
+Furthermore, to meet the needs of recent computer architectures and
+optimization techniques, debugging information must be able to describe
+the location of an object whose location changes over the object’s
+lifetime.</em></span></p>
 <h2><span class="del">2.5.1</span> 3.1 DWARF Expression Evaluation Context</h2>
 <p>DWARF expressions <span class="del">and location descriptions (see Section
 {locationdescriptions})</span> are evaluated within a
@@ -204,7 +204,7 @@ The context includes the following elements:</p>
 <p>The kind of result required – either a location or a value – is
 determined by the DWARF construct where the expression is found.</p>
 <p><em>For example, DWARF attributes with <code>exprval</code> class
-require a value, and attributes with <span class="del"><code>locdesc</code></span> <span class="add"><code>locexpr</code></span> class require
+require a value, and attributes with <span class="del"><code>locdesc</code></span> <span class="add"><code>exprloc</code></span> class require
 a location <span class="del">description</span> (see Section {classesandforms}).</em></p>
 </li>
 <li>
@@ -822,7 +822,7 @@ by the ABI authoring committee for each architecture.</em></p>
 The <code>DW_OP_reg&lt;n&gt;</code> operations encode the names of up to 32
 registers, numbered from 0 through 31, inclusive. <span class="del">The object
 addressed is in register <em>n</em>.</span>
-<span class="add">A location descriptor that names the designated register,
+<span class="add">A location that names the designated register,
 with an offset of 0, is formed and pushed on the stack.</span></p>
 </li>
 <li>
@@ -830,7 +830,7 @@ with an offset of 0, is formed and pushed on the stack.</span></p>
 The <code>DW_OP_regx</code> operation has a single
 unsigned LEB128 literal
 operand that encodes the name of a register.
-<span class="add">A location descriptor that names the designated register,
+<span class="add">A location that names the designated register,
 with an offset of 0, is formed and pushed on the stack.</span></p>
 </li>
 </ol>
@@ -839,7 +839,7 @@ with an offset of 0, is formed and pushed on the stack.</span></p>
 fetch the contents of a register, it is necessary to use
 one of the register based addressing operations, such as
 <code>DW_OP_bregx</code> (Section 3.7),
-<span class="add">a register value operation, such as
+<span class="add">the register value operation
 <code>DW_OP_regval_type</code> (Section 3.4),
 or a <code>DW_OP_reg</code> operation followed by a derefencing operation
 (Section 3.12)</span>.</em></p>
@@ -888,7 +888,7 @@ or is computed from other locations and values in the program.</p>
 The <code>DW_OP_implicit_value</code> operation specifies an immediate value
 using two operands: an unsigned LEB128 length, followed by a
 sequence of bytes of the given length that contain the value.
-<span class="add">A location descriptor <code>L</code> is formed for a block of implicit
+<span class="add">A location <code>L</code> is formed for a block of implicit
 storage which contains the given byte sequence.
 The offset of <code>L</code> is set to 0, and <code>L</code> is pushed onto the stack.</span></p>
 </li>
@@ -902,7 +902,7 @@ of location description, the DWARF expression represents the
 actual value of the object, rather than its location.
 The <code>DW_OP_stack_value</code> operation terminates the expression.</span>
 <span class="add">The value <code>V</code> on top of the stack is popped, and
-a location descriptor <code>L</code> is formed for a block of implicit storage
+a location <code>L</code> is formed for a block of implicit storage
 containing the value <code>V</code>, represented using the encoding and byte order of
 the value’s type.
 The offset of <code>L</code> is set to 0 and <code>L</code> is pushed onto the stack.</span></p>
@@ -934,7 +934,7 @@ in the <code>.debug_info</code> section of the current executable
 or shared object file.
 The second operand, <span class="add"><code>B</code>,</span> is a
 signed LEB128 number.</p>
-<p><span class="add">An implicit storage location descriptor <code>LP</code> is created for the
+<p><span class="add">An implicit storage location <code>LP</code> is created for the
 location of the pointer object <code>P</code>, and the location <code>LV</code> of
 the object <code>V</code> is obtained from <code>D</code>. <code>LP</code> describes the
 location of <code>P</code>, with an offset of 0, and the value in that
@@ -968,30 +968,43 @@ in memory address order.</span></p>
 <p><span class="del">Each composition operation is immediately preceded by a simple
 location description which describes the location where part
 of the resultant value is contained.</span></p>
-<p><span class="add">A composite location descriptor represents the
+<p><span class="add">A composite location represents the
 location of an object or value that does not exist in a
 single block of contiguous storage
 <em>(e.g., as the result of compiler optimization where part of the
 object is promoted to a register)</em>.
-It consists of a set of tuples (as described in Section 2.5),
-where each tuple describes a range of bits from the object
-and holds a location descriptor for that range of bits.</span></p>
+It consists of
+a set of tuples of the form <em>(S, E, L)</em>, where each tuple
+represents a mapping from bits in the half-open range <em>[S,
+E)</em> of the program object onto a location <em>L</em>.
+The offset <em>D</em> in a composite location refers
+to a bit position within the program object, selects the
+mapping where <em>S ≤ D &lt; E</em>, and translates to the location
+<em>L</em> with an additional offset of <em>D - S</em> applied. In a
+composite location, each component tuple
+represents a disjoint range of bits (i.e., the ranges may
+not overlap).
+The offset must be less than the largest value of <em>E</em>
+among the tuples.
+<em>In the process of fetching the value from a composite
+location, the consumer may need to reassemble bits from
+more than one of the mappings.</em></span></p>
 <p><span class="add">The piece operations (<code>DW_OP_piece</code> and <code>DW_OP_bit_piece</code>) in this
-section are used to build a composite location descriptor
+section are used to build a composite location
 in storage order, one piece at a time.
-Each piece operation expects a location descriptor <code>LP</code> at the top of the stack,
-and a composite location descriptor <code>LC</code> in the preceding element
-on the stack. It pops those two location descriptors and
+Each piece operation expects a location <code>LP</code> at the top of the stack,
+and a composite location <code>LC</code> in the preceding element
+on the stack. It pops those two locations and
 extends <code>LC</code> by adding a new mapping tuple <em>(SP, EP, LP)</em>, where <em>SP</em> is equal
 to the largest value of <em>E</em> from among the existing mapping tuples of <code>LC</code>,
 and <em>EP</em> is determined by the size operand of the piece operation.
-The extended location descriptor <code>LC</code> is pushed onto the stack.
+The extended location <code>LC</code> is pushed onto the stack.
 When adding a piece to an empty composite, <em>SP</em> is 0.</span></p>
 <ol>
 <li>
 <p><span class="add"><code>DW_OP_composite</code></span><br />
 <span class="add">The <code>DW_OP_composite</code> operator has no operands. It pushes a new, empty,
-composite location descriptor onto the stack, with an offset of 0.</span></p>
+composite location onto the stack, with an offset of 0.</span></p>
 <p><span class="add"><em>This operator is provided so that a new series of
 piece operations can be started to form a composite location when
 the state of the stack is unknown (e.g., following a <code>DW_OP_call\*</code>
@@ -1007,16 +1020,16 @@ The number describes the size <span class="add"><em>N</em></span>, in bytes,
 of the piece of the object
 <span class="del">referenced by the preceding simple location description</span>
 <span class="add">to be appended to the composite <code>LC</code>.
-The <em>EP</em> value of the new tuple is set to <em>SP + N × 8</em>.</span>.</p>
+The <em>EP</em> value of the new tuple is set to <em>SP + N × byte_size</em>.</span>.</p>
 <p>If <span class="del">the piece is located in a register,</span>
 <span class="add"><code>LP</code> is a register location,</span>
 but <span class="add">the piece</span> does not occupy the entire register,
 the placement of the piece within that register is defined by the ABI.</p>
-<p><em>Many compilers store a single variable in sets of registers,
+<p><span class="del"><em>Many compilers store a single variable in sets of registers,
 or store a variable partially in memory and partially in
 registers. <code>DW_OP_piece</code> provides a way of describing how large
 a part of a variable a particular DWARF location description
-refers to.</em></p>
+refers to.</em></span></p>
 </li>
 <li>
 <p><code>DW_OP_bit_piece</code><br />
@@ -1255,10 +1268,10 @@ displacement. The second must be a location. It forms an updated
 location by adding the given bit displacement to the offset
 component of the original location and pushes the updated location
 onto the stack.</span></p>
-<p><span class="add"><em>A bit offset of <code>n*8</code> is equivalent to a byte offset of <code>n</code>.</em></span></p>
+<p><span class="add"><em>A bit offset of <code>N × byte_size</code> is equivalent to a byte offset of <code>N</code>.</em></span></p>
 </li>
 </ol>
-<p><span class="add">The resulting offset must be within range of the location’s storage bank.</span></p>
+<p><span class="add">The resulting offset must remain valid for the location.</span></p>
 <h2><span class="del">2.5.2.5</span> 3.14 Control Flow Operations</h2>
 <p>The following operations provide simple control of the flow of a DWARF expression.</p>
 <ol>
@@ -1669,7 +1682,7 @@ first entry of a location list whose entries are to be regarded as part of
 the current location  list, up to the <code>DW_LLE_end_of_list</code> entry.</p>
 </li>
 </ol>
-<p>…</p>
+<hr />
 <h1>Chapter <span class="del">5</span><span class="add">6</span>: Type Entries</h1>
 <p>…</p>
 <h2>6.7 Structure, Union, Class and Interface Type Entries</h2>
@@ -1716,6 +1729,16 @@ offsets.</em></span></p>
 <p>…</p>
 <h2>6.14 Pointer to Member Type Entries</h2>
 <p>…</p>
+<p>The pointer to member entry has a <code>DW_AT_use_location</code>
+attribute whose value is a location <span class="del">description</span>
+<span class="add">expression</span>
+that computes the address of the member of the class to which the
+pointer to member entry points.</p>
+<p><em>The method used to find the address of a given member of a
+class or structure is common to any instance of that class
+or structure and to any instance of the pointer or member
+type. The method is thus associated with the type entry,
+rather than with each instance of the type.</em></p>
 <p>The <code>DW_AT_use_location</code> <span class="del">description</span>
 <span class="add">expression</span> is used in conjunction with the location
 <span class="del">descriptions</span> <span class="add">expressions</span>
@@ -1727,7 +1750,7 @@ is evaluated (see Section <span class="del">2.5.1</span><span class="add">3.1</s
 first value pushed is the value of the pointer to member object itself. The second
 value pushed is the <span class="del">base address</span> <span class="add">location</span> of the entire structure or union instance
 containing the member whose <span class="del">address</span> <span class="add">location</span> is being calculated.</p>
-<p>…</p>
+<hr />
 <h1>Chapter <span class="del">6</span><span class="add">7</span>: Other Debugging Information</h1>
 <p>…</p>
 <h2>7.4 Call Frame Information</h2>
@@ -1744,7 +1767,7 @@ produced by executing the
 DWARF expression E (see <span class="del">Section
 2.5</span> <span class="add">Chapter 3</span>).</p>
 </blockquote>
-<p>…</p>
+<hr />
 <h1>Chapter <span class="del">7</span><span class="add">8</span>: Data Representation</h1>
 <p>…</p>
 <h3>8.5 Format of Debugging Information</h3>
@@ -1752,12 +1775,12 @@ DWARF expression E (see <span class="del">Section
 <h3>8.5.5 Classes and Forms</h3>
 <p>…</p>
 <ul>
-<li><span class="del"><code>locdesc</code></span> <span class="add"><code>locexpr</code></span><br />
+<li><span class="del"><code>locdesc</code></span> <span class="add"><code>exprloc</code></span><br />
 A DWARF location <span class="del">description</span> <span class="add">expression</span>
 (see Section 2.<span class="del">6</span><span class="add">5</span>).
 This is represented as an unsigned LEB128 length,
 followed by a byte sequence of the specified length
-(<span class="del"><code>DW_FORM_locdesc</code></span><span class="add"><code>DW_FORM_locexpr</code></span>)
+(<span class="del"><code>DW_FORM_locdesc</code></span><span class="add"><code>DW_FORM_expression</code></span>)
 containing the location expression.</li>
 </ul>
     </div> <!-- content -->
