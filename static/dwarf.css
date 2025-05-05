@@ -336,17 +336,18 @@ table.issueindex tbody tr:hover {
 
 /* Styles for revision tracking. */
 
-span.del {
+del, span.del {
   color: red;
   text-decoration: line-through;
 }
 
-span.del code, span.del tt {
+del, span.del code, span.del tt {
   color: inherit;
 }
 
-span.add {
+ins, span.add {
   background-color: lightgreen;
+  text-decoration: none;
 }
 
 pre.old {
