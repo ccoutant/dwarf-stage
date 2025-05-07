@@ -341,7 +341,7 @@ del, span.del {
   text-decoration: line-through;
 }
 
-del, span.del code, span.del tt {
+del code, del tt, span.del code, span.del tt {
   color: inherit;
 }
 
